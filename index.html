@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="editorial-orange" data-sunset="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing &amp; Digital Transformation Portfolio | IMNU</title>
+  <meta name="description" content="Creative Marketing &amp; Digital Transformation Analytics Portfolio — Brand Analyses, Comparisons, Alternative Decisions, Analogies, and Near-Future Product Reviews." />
+
+  <!-- Editorial + Analytical Typography Pair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG Filters for Authentic Liquid Glass Specular Refraction -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Opening Glass Shutter Curtain Overlay -->
+  <div id="glass-shutter-curtain" class="glass-shutter-curtain" aria-hidden="true">
+    <div class="shutter-slat"></div>
+    <div class="shutter-slat"></div>
+    <div class="shutter-slat"></div>
+    <div class="shutter-slat"></div>
+    <div class="shutter-slat"></div>
+    <div class="shutter-slat"></div>
+    <div class="shutter-badge">
+      <span class="mono-label">PORTFOLIO STUDIO · IMNU</span>
+    </div>
+  </div>
+
+  <!-- Sunset Scroll Ambient Thermal Backdrop -->
+  <div id="sunset-backdrop" class="sunset-backdrop" aria-hidden="true"></div>
+
+  <!-- Global Follow-Text Cursor Pill -->
+  <div id="follow-text-pill" class="follow-text-pill" aria-hidden="true">
+    <span id="follow-text-label">Inspect →</span>
+  </div>
+
+  <!-- Floating Liquid Glass Header -->
+  <header class="site-header">
+    <nav class="glass-nav liquid-glass" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand" id="nav-brand-link">
+        <span class="brand-mark">M×D</span>
+        <span class="brand-name" id="header-owner-name">Marketing Folio</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#works" data-nav-view="overview">Works</a></li>
+        <li>
+          <button type="button" class="nav-tab-btn" id="open-soulflower-tab-btn" data-nav-view="soulflower">
+            <span>Brand Analysis</span>
+            <span class="nav-live-badge">Soulflower</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-tab-btn" id="open-comparison-tab-btn" data-nav-view="comparison">
+            <span>Comparison</span>
+            <span class="nav-live-badge">NH×JH</span>
+          </button>
+        </li>
+        <li><a href="#compare" data-nav-view="overview">Scorecard Lab</a></li>
+        <li><a href="#about" data-nav-view="overview">Profile</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-glass-sm" id="open-theme-lab-btn" aria-expanded="false" aria-controls="theme-lab-drawer">
+          <span class="dot-accent"></span>
+          <span>Theme &amp; FX</span>
+        </button>
+        <button type="button" class="btn-accent-sm" id="open-composer-btn">
+          + Add Work
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="silk-container">
+    <div id="view-overview" class="view-panel">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy pour-item">
+          <div class="academic-pill">
+            <span class="pulse-indicator"></span>
+            <span id="hero-degree-badge">Marketing Major · IMNU &nbsp;|&nbsp; Minor: Digital Transformation &amp; Analytics</span>
+          </div>
+
+          <h1 class="hero-title">
+            Dissecting brands, <br />
+            reimagining decisions, <br />
+            <em>forecasting what lands next.</em>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            An evolving strategic workspace exploring brand teardowns, head-to-head competitive comparisons,
+            counterfactual marketing choices, creative analogies, and near-future product impact reviews.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" id="hero-open-soulflower-btn">
+              <span>Soulflower Case Study</span>
+              <span class="arrow">→</span>
+            </button>
+            <button type="button" class="btn-secondary" id="hero-open-comparison-btn">
+              <span>Nat Habit vs Just Herbs</span>
+            </button>
+            <a href="#works" class="btn-ghost">
+              <span>All Works ↓</span>
+            </a>
+            <button type="button" class="btn-ghost" id="hero-add-btn">
+              + Draft Work
+            </button>
+          </div>
+
+          <!-- Dynamic Portfolio Telemetry -->
+          <div class="telemetry-strip" aria-label="Portfolio Metrics">
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-total-works">01</span>
+              <span class="telemetry-label">Published Studies</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-brands-count">02</span>
+              <span class="telemetry-label">Brands Audited</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-pillars-count">03</span>
+              <span class="telemetry-label">Audit Lenses</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-value" id="stat-mode-tag">Live</span>
+              <span class="telemetry-label">CMS Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Interactive Glass Shutter Editorial Spotlight -->
+        <div class="hero-visual pour-item" data-pour-delay="140">
+          <div class="spotlight-frame" id="hero-spotlight-card" data-follow="Open Featured Thesis →">
+            <div class="shutter-overlay-lines" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="spotlight-top">
+              <span class="mono-tag" id="spotlight-category">FEATURED TEARDOWN</span>
+              <span class="sample-badge" id="spotlight-badge">Sample Framework</span>
+            </div>
+            <h2 class="spotlight-title" id="spotlight-title">Loading spotlight...</h2>
+            <p class="spotlight-excerpt" id="spotlight-excerpt"></p>
+
+            <div class="spotlight-metrics" id="spotlight-metrics">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="spotlight-footer">
+              <div class="spotlight-brands" id="spotlight-brands"></div>
+              <button type="button" class="text-link-btn" id="spotlight-open-btn">
+                Read Dossier →
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Palette Signature Card -->
+          <div class="floating-swatch-pill liquid-glass">
+            <span class="swatch-dot" style="background: var(--bg-canvas);"></span>
+            <span class="swatch-dot" style="background: var(--ink-primary);"></span>
+            <span class="swatch-dot" style="background: var(--accent);"></span>
+            <span class="mono-mini" id="active-theme-label">Cream · Ink · Burnt Orange</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: DYNAMIC WORKS INDEX ==================== -->
+    <section id="works" class="section-block">
+      <div class="container">
+        <div class="section-head pour-item">
+          <div>
+            <span class="section-kicker">01 / PORTFOLIO ARCHIVE</span>
+            <h2 class="section-title">Strategic Works &amp; <em>Brand Critiques</em></h2>
+          </div>
+          <p class="section-note">
+            Curated marketing &amp; brand audits. Publish additional case studies, brand comparisons, or product critiques anytime via <strong>+ Add Work</strong>.
+          </p>
+        </div>
+
+        <!-- Liquid Glass Filter + Search Dock -->
+        <div class="filter-dock liquid-glass pour-item" role="region" aria-label="Filter Works">
+          <div class="filter-pills" id="category-filters" role="tablist">
+            <button type="button" class="filter-pill active" data-category="all">All Works</button>
+            <button type="button" class="filter-pill" data-category="Brand Analysis">Brand Analysis</button>
+            <button type="button" class="filter-pill" data-category="Brand Comparison">Brand Comparison</button>
+            <button type="button" class="filter-pill" data-category="Alternative Decisions">Alternative Decisions</button>
+            <button type="button" class="filter-pill" data-category="Creative Analogies">Creative Analogies</button>
+            <button type="button" class="filter-pill" data-category="Product & Future Impact">New Product &amp; Future</button>
+            <button type="button" class="filter-pill" data-category="Concept Deep-Dive">Marketing Concepts</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="works-search-input" placeholder="Search brands, concepts, tags..." aria-label="Search portfolio works" />
+            </div>
+            <select id="works-sort-select" class="sort-select" aria-label="Sort portfolio works">
+              <option value="featured">Curated Order</option>
+              <option value="impact">Highest Impact Score</option>
+              <option value="newest">Most Recent</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pour Scroll Portfolio Cards Grid -->
+        <div class="works-grid" id="works-grid">
+          <!-- Dynamically rendered by js/app.js -->
+        </div>
+
+        <div id="works-empty-state" class="empty-state hidden">
+          <p>No works match your current filter. Try clearing the search or draft a new study!</p>
+          <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: HEAD-TO-HEAD BRAND COMPARISON LAB ==================== -->
+    <section id="compare" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-head pour-item">
+          <div>
+            <span class="section-kicker">02 / COMPETITIVE INTELLIGENCE</span>
+            <h2 class="section-title">Brand vs. Brand <em>Scorecard Lab</em></h2>
+          </div>
+          <div class="matchup-controls-right">
+            <div class="matchup-tabs" id="comparison-tabs" role="tablist" aria-label="Brand Matchups">
+              <!-- Rendered by JS -->
+            </div>
+            <button type="button" class="btn-accent-sm" id="compare-lab-deep-btn">
+              Full NH × JH Dossier Tab →
+            </button>
+          </div>
+        </div>
+
+        <div class="comparison-workbench pour-item">
+          <div class="comparison-cards">
+            <!-- Brand A -->
+            <article class="brand-pillar-card" id="compare-brand-a"></article>
+
+            <!-- Center SVG Radar + Verdict -->
+            <div class="radar-center-card liquid-glass">
+              <span class="mono-tag">ANALYTICS × POSITIONING RADAR</span>
+              <div class="radar-svg-wrap" id="comparison-radar-wrap" aria-label="Brand Comparison Radar Chart"></div>
+              <div class="radar-legend">
+                <span class="legend-a"><i class="legend-dot"></i><em id="legend-name-a">Brand A</em></span>
+                <span class="legend-b"><i class="legend-dot"></i><em id="legend-name-b">Brand B</em></span>
+              </div>
+              <div class="verdict-box">
+                <span class="verdict-label">STRATEGIST VERDICT &amp; ALTERNATIVE EDGE</span>
+                <p id="comparison-verdict-text"></p>
+              </div>
+            </div>
+
+            <!-- Brand B -->
+            <article class="brand-pillar-card" id="compare-brand-b"></article>
+          </div>
+
+          <!-- Metric-by-Metric Breakdown Bars -->
+          <div class="comparison-bars" id="comparison-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: SLIDING DOORS (DYNAMICALLY SHOWN IF POPULATED) ==================== -->
+    <section id="decisions" class="section-block decisions-section hidden" data-flashlight-zone="true">
+      <div class="flashlight-overlay" id="decisions-flashlight" aria-hidden="true"></div>
+      <div class="container decisions-inner">
+        <div class="section-head pour-item">
+          <div>
+            <span class="section-kicker">03 / COUNTERFACTUAL STRATEGY</span>
+            <h2 class="section-title">Different Point in Time: <em>What I Would Have Done</em></h2>
+          </div>
+
+          <div class="flashlight-control-wrap">
+            <button type="button" class="btn-flashlight" id="toggle-flashlight-btn" aria-pressed="false">
+              <span class="bulb-icon">◉</span>
+              <span>Flashlight Audit Mode: <strong id="flashlight-status-text">OFF</strong></span>
+            </button>
+            <span class="control-hint">Click any card to Book-Flip · Turn on Flashlight to inspect hidden risks</span>
+          </div>
+        </div>
+
+        <div class="flip-grid" id="decisions-flip-grid">
+          <!-- Rendered by JS with 3D Book Flip + Hidden X-Ray Audit notes -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: CREATIVE ANALOGIES (DYNAMICALLY SHOWN IF POPULATED) ==================== -->
+    <section id="analogies" class="section-block analogies-section hidden">
+      <div class="container">
+        <div class="section-head pour-item">
+          <div>
+            <span class="section-kicker">04 / LATERAL CREATIVITY</span>
+            <h2 class="section-title">Creative Thinking &amp; <em>Brand Analogies</em></h2>
+          </div>
+          <div class="trail-controls">
+            <button type="button" class="btn-glass-sm" id="toggle-photo-trail-btn" aria-pressed="true">
+              <span>Photo Trail: <strong id="photo-trail-status">ON</strong></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Photo Trail Stage -->
+        <div class="analogy-stage pour-item" id="photo-trail-stage">
+          <div class="trail-layer" id="photo-trail-layer" aria-hidden="true"></div>
+          <div class="analogy-stage-hint">
+            <span class="mono-tag">MOVE CURSOR ACROSS STAGE FOR SPARK TRAIL</span>
+          </div>
+
+          <div class="analogy-cards-grid" id="analogy-cards-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: NEW PRODUCT & NEAR-FUTURE IMPACT (DYNAMICALLY SHOWN IF POPULATED) ==================== -->
+    <section id="future" class="section-block future-section hidden">
+      <div class="container">
+        <div class="section-head pour-item">
+          <div>
+            <span class="section-kicker">05 / PRODUCT LAUNCHES &amp; FORECASTING</span>
+            <h2 class="section-title">New Product Reviews &amp; <em>Near-Future Ripple</em></h2>
+          </div>
+          <p class="section-note">
+            Click any horizon node (or tap the ripple field) to trace 1st, 2nd, and 3rd-order consumer and competitive effects.
+          </p>
+        </div>
+
+        <div class="ripple-lab pour-item" id="ripple-lab">
+          <canvas id="pond-ripple-canvas" class="pond-ripple-canvas" aria-hidden="true"></canvas>
+
+          <div class="ripple-content-grid">
+            <div class="ripple-product-selector">
+              <span class="mono-tag">PRODUCT LAUNCH REVIEWS</span>
+              <div id="product-review-tabs" class="product-tab-list">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="product-verdict-summary" id="product-verdict-summary">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="ripple-timeline-panel liquid-glass">
+              <div class="horizon-nodes" id="horizon-nodes" role="tablist" aria-label="Forecast Horizons">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="horizon-detail" id="horizon-detail">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: PROFILE & CONTACT ==================== -->
+    <section id="about" class="section-block about-section">
+      <div class="container">
+        <div class="about-panel liquid-glass pour-item">
+          <div class="about-left">
+            <span class="section-kicker">06 / STRATEGIST PROFILE</span>
+            <h2 class="about-heading" id="about-owner-heading">
+              Marketing Major &amp; Digital Transformation Strategist
+            </h2>
+            <p class="about-bio" id="about-bio-text">
+              Currently pursuing a Marketing Major at the Institute of Management, Nirma University (IMNU) with a Minor in Digital Transformation &amp; Analytics — combining consumer psychology and brand storytelling with data-backed decision modeling.
+            </p>
+            <div class="about-pillars">
+              <span class="pillar-chip">Brand Positioning &amp; Teardowns</span>
+              <span class="pillar-chip">Digital Transformation &amp; Martech</span>
+              <span class="pillar-chip">Product Launch Forecasting</span>
+              <span class="pillar-chip">Counterfactual Strategy</span>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="contact-card">
+              <span class="mono-tag">MAINTAIN &amp; SHARE</span>
+              <p class="contact-sub">Keep adding brand breakdowns in the studio composer, export your data anytime, and connect directly.</p>
+              <div class="contact-links" id="contact-links">
+                <!-- Populated from profile settings -->
+              </div>
+              <div class="studio-maintenance-actions">
+                <button type="button" class="btn-accent-sm" id="footer-add-work-btn">+ Add Case Study</button>
+                <button type="button" class="btn-glass-sm" id="export-data-btn">Export Data (.js)</button>
+                <button type="button" class="btn-ghost-sm" id="edit-profile-btn">Customize Bio &amp; Links</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div><!-- /#view-overview -->
+
+    <!-- ==================== DEDICATED BRAND COMPARISON TAB (BEYOND THE HERBAL LABEL) ==================== -->
+    <section id="view-comparison" class="view-panel comparison-tab-view hidden" aria-label="Beyond the Herbal Label: Nat Habit vs Just Herbs">
+      <div class="container">
+        <!-- Sticky Sub-Header Bar -->
+        <div class="comp-tab-topbar liquid-glass">
+          <div class="comp-topbar-left">
+            <button type="button" class="btn-ghost-sm" id="back-to-overview-btn">← Back to Portfolio</button>
+            <span class="mono-tag">BRAND COMPARISON · NAT HABIT VS JUST HERBS</span>
+          </div>
+          <div class="comp-subtabs" id="comp-dimension-tabs" role="tablist" aria-label="Case Study Sections">
+            <button type="button" class="filter-pill active" data-dim-filter="all" role="tab">Full Case Study</button>
+            <button type="button" class="filter-pill" data-dim-filter="ingredients" role="tab">01 · Ingredient Audit</button>
+            <button type="button" class="filter-pill" data-dim-filter="integrity" role="tab">02 · Discrepancy &amp; Law</button>
+            <button type="button" class="filter-pill" data-dim-filter="matrix" role="tab">03 · Matrix &amp; Verdict</button>
+            <button type="button" class="filter-pill" data-dim-filter="context" role="tab">04 · Brand &amp; Market</button>
+          </div>
+        </div>
+
+        <!-- Study Hero & Central Research Question -->
+        <div class="comp-hero-card" id="comp-study-hero"></div>
+
+        <!-- Pillar 1: Ingredient Transparency -->
+        <div id="comp-ingredients-section" class="comp-dimension-block"></div>
+
+        <!-- Pillar 2 & 3: Marketing Integrity, Discrepancy Book-Flip + Flashlight Audit -->
+        <div id="comp-integrity-section" class="comp-dimension-block comp-integrity-zone">
+          <div class="flashlight-overlay" id="comp-flashlight-overlay" aria-hidden="true"></div>
+          <div id="comp-integrity-inner" class="comp-integrity-inner"></div>
+        </div>
+
+        <!-- Manufacturing Visibility, 8-Parameter Matrix & Pond-Ripple Provisional Verdict -->
+        <div id="comp-manufacturing-section" class="comp-dimension-block"></div>
+
+        <!-- Strategic Context: Brand Ownership & India BPC Landscape -->
+        <div id="comp-context-section" class="comp-dimension-block"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED BRAND ANALYSIS TAB (SOULFLOWER) ==================== -->
+    <section id="view-soulflower" class="view-panel comparison-tab-view hidden" aria-label="Soulflower: From Aromatherapy to Modern Beauty Science">
+      <div class="container">
+        <!-- Sticky Sub-Header Bar -->
+        <div class="comp-tab-topbar liquid-glass">
+          <div class="comp-topbar-left">
+            <button type="button" class="btn-ghost-sm" id="sf-back-to-overview-btn">← Back to Portfolio</button>
+            <span class="mono-tag">BRAND ANALYSIS · SOULFLOWER CASE STUDY</span>
+          </div>
+          <div class="comp-subtabs" id="sf-section-tabs" role="tablist" aria-label="Soulflower Sections">
+            <button type="button" class="filter-pill active" data-sf-filter="all" role="tab">Full Case Study</button>
+            <button type="button" class="filter-pill" data-sf-filter="evolution" role="tab">01 · Evolution &amp; UX</button>
+            <button type="button" class="filter-pill" data-sf-filter="portfolio" role="tab">02 · Innovation &amp; Soaps</button>
+            <button type="button" class="filter-pill" data-sf-filter="science" role="tab">03 · Science &amp; Pricing</button>
+            <button type="button" class="filter-pill" data-sf-filter="distribution" role="tab">04 · Reach &amp; Strategy</button>
+          </div>
+        </div>
+
+        <!-- Soulflower Hero & Working Interpretation -->
+        <div class="comp-hero-card" id="sf-study-hero"></div>
+
+        <!-- Pillar 1: History, Timeline & Colourful Website Identity -->
+        <div id="sf-evolution-section" class="comp-dimension-block"></div>
+
+        <!-- Pillar 2: 5 Business Areas, Product Innovations & 8 Handmade Soaps -->
+        <div id="sf-portfolio-section" class="comp-dimension-block"></div>
+
+        <!-- Pillar 3: Formulation Audits (Book Flip + Flashlight) & Tiered Pricing -->
+        <div id="sf-science-section" class="comp-dimension-block comp-integrity-zone">
+          <div class="flashlight-overlay" id="sf-flashlight-overlay" aria-hidden="true"></div>
+          <div id="sf-science-inner" class="comp-integrity-inner"></div>
+        </div>
+
+        <!-- Pillar 4: Target Segments, Q-Commerce, Global Selling & Transformation Matrix -->
+        <div id="sf-distribution-section" class="comp-dimension-block"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-credit">Institute of Management, Nirma University · Marketing × Digital Transformation &amp; Analytics</span>
+      <span class="mono-mini">Built for ongoing brand teardowns, analogies &amp; product forecasts</span>
+    </div>
+  </footer>
+
+  <!-- ==================== THEME & EFFECTS LAB DRAWER ==================== -->
+  <aside id="theme-lab-drawer" class="theme-drawer liquid-glass hidden" aria-label="Theme and Effects Studio">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">DESIGN &amp; EFFECTS STUDIO</span>
+        <h3>Evaluated Palette &amp; FX</h3>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-theme-lab-btn" aria-label="Close Studio">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Curated Color Combos (from your board)</span>
+      <div class="palette-options" id="palette-options">
+        <button type="button" class="palette-option active" data-theme-choice="editorial-orange" data-label="Cream · Ink · Burnt Orange">
+          <span class="swatches">
+            <i style="background:#F4F0E6"></i><i style="background:#111111"></i><i style="background:#D35425"></i>
+          </span>
+          <span class="palette-meta">
+            <strong>#1 Editorial Strategist ★</strong>
+            <small>Cream · Ink Black · Burnt Orange</small>
+          </span>
+        </button>
+
+        <button type="button" class="palette-option" data-theme-choice="analytics-forest" data-label="Forest · Sand · Electric Purple">
+          <span class="swatches">
+            <i style="background:#1F3D2B"></i><i style="background:#E6DEC8"></i><i style="background:#854CE7"></i>
+          </span>
+          <span class="palette-meta">
+            <strong>#2 Growth × Analytics</strong>
+            <small>Forest Green · Sand Beige · Purple</small>
+          </span>
+        </button>
+
+        <button type="button" class="palette-option" data-theme-choice="narrative-coral" data-label="Navy · Cream · Coral">
+          <span class="swatches">
+            <i style="background:#14213D"></i><i style="background:#F5EFE6"></i><i style="background:#F25F5C"></i>
+          </span>
+          <span class="palette-meta">
+            <strong>Brand Narrative</strong>
+            <small>Navy · Cream · Coral</small>
+          </span>
+        </button>
+
+        <button type="button" class="palette-option" data-theme-choice="terminal-lime" data-label="Midnight · White · Lime">
+          <span class="swatches">
+            <i style="background:#0B0B0C"></i><i style="background:#FFFFFF"></i><i style="background:#BEF524"></i>
+          </span>
+          <span class="palette-meta">
+            <strong>Dark Data Sprint</strong>
+            <small>Midnight Black · Pure White · Lime</small>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label">Interactive Effects Controls</span>
+      <div class="fx-toggles">
+        <label class="fx-toggle-row">
+          <span>Sunset Scroll (Ambient Warmth)</span>
+          <input type="checkbox" id="fx-sunset-toggle" checked />
+        </label>
+        <label class="fx-toggle-row">
+          <span>Follow Text (Cursor Pill)</span>
+          <input type="checkbox" id="fx-follow-toggle" checked />
+        </label>
+        <label class="fx-toggle-row">
+          <span>Photo Trail (Analogies Stage)</span>
+          <input type="checkbox" id="fx-trail-toggle" checked />
+        </label>
+        <label class="fx-toggle-row">
+          <span>Pond Ripple (Future Radar)</span>
+          <input type="checkbox" id="fx-ripple-toggle" checked />
+        </label>
+        <label class="fx-toggle-row">
+          <span>Calm / Reduced Motion</span>
+          <input type="checkbox" id="fx-calm-toggle" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== CASE STUDY DOSSIER MODAL ==================== -->
+  <div id="dossier-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title">
+    <div class="modal-sheet dossier-sheet liquid-glass">
+      <div class="modal-topbar">
+        <div class="modal-badges" id="dossier-modal-badges"></div>
+        <div class="modal-top-actions">
+          <button type="button" class="btn-ghost-sm hidden" id="dossier-delete-btn">Delete Entry</button>
+          <button type="button" class="icon-close-btn" id="close-dossier-btn" aria-label="Close Dossier">✕</button>
+        </div>
+      </div>
+
+      <div class="dossier-body" id="dossier-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DYNAMIC PORTFOLIO COMPOSER MODAL ==================== -->
+  <div id="composer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="composer-modal-title">
+    <div class="modal-sheet composer-sheet">
+      <div class="modal-topbar">
+        <div>
+          <span class="mono-tag">PORTFOLIO STUDIO CMS</span>
+          <h3 id="composer-modal-title">Publish New Marketing Work</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-composer-btn" aria-label="Close Composer">✕</button>
+      </div>
+
+      <form id="composer-form" class="composer-form">
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Work Format</span>
+            <select name="category" required>
+              <option value="Brand Analysis">Brand Analysis</option>
+              <option value="Brand Comparison">Brand Comparison</option>
+              <option value="Alternative Decisions">Alternative Decisions</option>
+              <option value="Creative Analogies">Creative Analogies</option>
+              <option value="Product & Future Impact">Product &amp; Future Impact</option>
+              <option value="Concept Deep-Dive">Concept Deep-Dive</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Brand(s) Analyzed</span>
+            <input type="text" name="brands" placeholder="e.g., Paper Boat vs. Raw Pressery" required />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Headline / Thesis Title</span>
+          <input type="text" name="title" placeholder="e.g., Why Nostalgia Positioning Beats Functional Nutrition in Tier-1 Impulse Beverage" required />
+        </label>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Marketing Concept / Framework</span>
+            <input type="text" name="concept" placeholder="e.g., Category Entry Points &amp; Distinctive Assets" required />
+          </label>
+          <label class="field-group">
+            <span>Impact / Conviction Score (1–100)</span>
+            <input type="number" name="impactScore" min="1" max="100" value="88" required />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Executive Summary &amp; Analytical Breakdown</span>
+          <textarea name="summary" rows="3" placeholder="Summarize the core insight, brand context, and marketing mechanics..." required></textarea>
+        </label>
+
+        <label class="field-group">
+          <span>Alternative Decision / Creative Suggestion ("What I Would Do")</span>
+          <textarea name="alternativeMove" rows="2" placeholder="What strategic decision, pricing shift, or creative analogy would you propose?" required></textarea>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Digital Transformation &amp; Analytics Lens</span>
+            <input type="text" name="analyticsLens" placeholder="e.g., Cohort LTV/CAC modeling, First-party CRM loop" required />
+          </label>
+          <label class="field-group">
+            <span>Near-Future Effect / Horizon Prediction</span>
+            <input type="text" name="futureImpact" placeholder="e.g., 12-month margin expansion via D2C subscription" required />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Tags (comma-separated)</span>
+          <input type="text" name="tags" placeholder="FMCG, Positioning, Retention, India D2C" />
+        </label>
+
+        <div class="composer-footer">
+          <div class="composer-util-btns">
+            <button type="button" class="btn-ghost-sm" id="composer-export-btn">Export All as .js</button>
+            <button type="button" class="btn-ghost-sm" id="composer-reset-btn">Reset to Starter Samples</button>
+          </div>
+          <button type="submit" class="btn-primary">Publish to Portfolio →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PROFILE EDITOR MODAL ==================== -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-sheet composer-sheet">
+      <div class="modal-topbar">
+        <div>
+          <span class="mono-tag">PROFILE CONFIGURATION</span>
+          <h3 id="profile-modal-title">Customize Your Portfolio Identity</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-profile-btn" aria-label="Close Profile Editor">✕</button>
+      </div>
+
+      <form id="profile-form" class="composer-form">
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Your Name / Brand Title</span>
+            <input type="text" name="ownerName" required />
+          </label>
+          <label class="field-group">
+            <span>Academic Line</span>
+            <input type="text" name="degreeBadge" required />
+          </label>
+        </div>
+        <label class="field-group">
+          <span>Hero Subtitle</span>
+          <textarea name="heroSubtitle" rows="2" required></textarea>
+        </label>
+        <label class="field-group">
+          <span>About Bio</span>
+          <textarea name="bio" rows="3" required></textarea>
+        </label>
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" />
+          </label>
+          <label class="field-group">
+            <span>LinkedIn URL</span>
+            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourhandle" />
+          </label>
+        </div>
+        <div class="composer-footer">
+          <span></span>
+          <button type="submit" class="btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (works seamlessly over both file:// and http://) -->
+  <script defer src="js/portfolio-data.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
+
