@@ -77,7 +77,13 @@
             <span class="nav-live-badge">NH×JH</span>
           </button>
         </li>
-        <li><a href="#compare" data-nav-view="overview">Scorecard Lab</a></li>
+        <li>
+          <button type="button" class="nav-tab-btn" id="open-fizz-tab-btn" data-nav-view="fizz">
+            <span>Product Launch</span>
+            <span class="nav-live-badge">Coke</span>
+          </button>
+        </li>
+        <li><a href="#compare" data-nav-view="overview">Scorecard</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -127,9 +133,12 @@
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn-primary" id="hero-open-soulflower-btn">
-              <span>Soulflower Case Study</span>
+            <button type="button" class="btn-primary" id="hero-open-fizz-btn">
+              <span>Beyond the Fizz (Coca-Cola)</span>
               <span class="arrow">→</span>
+            </button>
+            <button type="button" class="btn-secondary" id="hero-open-soulflower-btn">
+              <span>Soulflower Case Study</span>
             </button>
             <button type="button" class="btn-secondary" id="hero-open-comparison-btn">
               <span>Nat Habit vs Just Herbs</span>
@@ -137,9 +146,6 @@
             <a href="#works" class="btn-ghost">
               <span>All Works ↓</span>
             </a>
-            <button type="button" class="btn-ghost" id="hero-add-btn">
-              + Draft Work
-            </button>
           </div>
 
           <!-- Dynamic Portfolio Telemetry -->
@@ -517,6 +523,44 @@
 
         <!-- Pillar 4: Target Segments, Q-Commerce, Global Selling & Transformation Matrix -->
         <div id="sf-distribution-section" class="comp-dimension-block"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED PRODUCT & FUTURE TAB (BEYOND THE FIZZ: COCA-COLA) ==================== -->
+    <section id="view-fizz" class="view-panel comparison-tab-view hidden" aria-label="Beyond the Fizz: Coca-Cola Gold Spot and Zero Zero">
+      <div class="container">
+        <!-- Sticky Sub-Header Bar -->
+        <div class="comp-tab-topbar liquid-glass">
+          <div class="comp-topbar-left">
+            <button type="button" class="btn-ghost-sm" id="fizz-back-to-overview-btn">← Back to Portfolio</button>
+            <span class="mono-tag">PRODUCT &amp; FUTURE IMPACT · COCA-COLA INDIA</span>
+          </div>
+          <div class="comp-subtabs" id="fizz-section-tabs" role="tablist" aria-label="Beyond the Fizz Sections">
+            <button type="button" class="filter-pill active" data-fizz-filter="all" role="tab">Full Case Study</button>
+            <button type="button" class="filter-pill" data-fizz-filter="goldspot" role="tab">01 · Gold Spot</button>
+            <button type="button" class="filter-pill" data-fizz-filter="zerozero" role="tab">02 · Zero Zero &amp; DOOH</button>
+            <button type="button" class="filter-pill" data-fizz-filter="cannibalisation" role="tab">03 · Cannibalisation</button>
+            <button type="button" class="filter-pill" data-fizz-filter="future" role="tab">04 · Scenarios &amp; Refs</button>
+          </div>
+        </div>
+
+        <!-- Hero & Contrasting Launches -->
+        <div class="comp-hero-card" id="fizz-study-hero"></div>
+
+        <!-- Pillar 1: Gold Spot 26-Year Revival & Sugar Gap -->
+        <div id="fizz-goldspot-section" class="comp-dimension-block"></div>
+
+        <!-- Pillar 2: Zero Zero & Gurugram Mystery Campaign -->
+        <div id="fizz-zerozero-section" class="comp-dimension-block"></div>
+
+        <!-- Pillar 3: Q-Commerce Rollout & Fanta Cannibalisation (Book Flip + Flashlight) -->
+        <div id="fizz-cannibalisation-section" class="comp-dimension-block comp-integrity-zone">
+          <div class="flashlight-overlay" id="fizz-flashlight-overlay" aria-hidden="true"></div>
+          <div id="fizz-cannibalisation-inner" class="comp-integrity-inner"></div>
+        </div>
+
+        <!-- Pillar 4: Future Scenarios, KPIs, Pond-Ripple Conclusion & Research References -->
+        <div id="fizz-future-section" class="comp-dimension-block"></div>
       </div>
     </section>
   </main>

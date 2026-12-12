@@ -151,6 +151,27 @@ window.PortfolioData = {
       futureImpact:
         "As CCPA 2024 Greenwashing enforcement tightens and Indian consumers grow ingredient-literate, competitive advantage shifts from hero botanical storytelling to verifiable, SKU-level formulation transparency.",
       tags: ["Nat Habit", "Just Herbs", "Transparency Audit", "CCPA 2024", "Cosmetics Rules 2020"]
+    },
+    {
+      id: "work-beyond-the-fizz",
+      isSample: false,
+      featured: false,
+      opensFizzTab: true,
+      category: "Product & Future Impact",
+      brands: "Coca-Cola India (Gold Spot · Zero Zero · Fanta)",
+      title: "Beyond the Fizz: Coca-Cola's Gold Spot Revival & Zero Zero Launch in India",
+      concept: "Nostalgia Marketing, Consumption Occasions & Portfolio Cannibalisation",
+      impactScore: 97,
+      date: "2026-12-12",
+      summary:
+        "Evaluates Coca-Cola India's dual November–December 2026 launch playbook: reviving Parle's iconic Gold Spot after 26 years in a 330ml low-sugar can (~2g vs Fanta's 13.7g/100ml) alongside introducing caffeine-free, sugar-free Coca-Cola Zero Zero (₹100 MRP / ₹85 intro) via quick commerce and mystery DOOH.",
+      alternativeMove:
+        "Monitor Fanta-to-Gold Spot switching rigorously instead of assuming zero cannibalisation; prove repeat purchase velocity at ₹60 (Gold Spot) and ₹100 (Zero Zero) beyond initial urban quick-commerce trial buzz.",
+      analyticsLens:
+        "Tracks sugar-reduction gap (~85% lower than Fanta), Fanta's >50% orange CSD share (May 2025), quick-commerce-first launch telemetry (Zepto, Blinkit, Instamart, Flipkart Minutes, Amazon Now), and repeat-rate vs. curiosity trial metrics.",
+      futureImpact:
+        "Gold Spot and Fanta will likely coexist with partial cannibalisation among sugar-conscious adults, while Zero Zero tests whether Indian consumers pay a premium for evening caffeine-free cola occasions.",
+      tags: ["Coca-Cola India", "Gold Spot", "Zero Zero", "Cannibalisation", "Quick Commerce"]
     }
   ],
 
@@ -741,6 +762,223 @@ window.PortfolioData = {
         { dim: "Merchandising", earlier: "Individual essential oils", expanded: "Product combinations", current: "Complete treatment routines" },
         { dim: "Role in Life", earlier: "Traditional wellness", expanded: "Everyday self-care", current: "Beauty + lifestyle wellness" },
         { dim: "Channel Reach", earlier: "Niche physical retail", expanded: "Online marketplaces & D2C", current: "Quick commerce + Global exports" }
+      ]
+    }
+  },
+
+  beyondFizzStudy: {
+    kicker: "PRODUCT LAUNCH & PORTFOLIO STRATEGY · INDIA BEVERAGE MARKET",
+    title: "Beyond the Fizz",
+    subtitle: "Coca-Cola's Gold Spot Revival and Zero Zero Launch: Nostalgia, Changing Consumer Preferences and the Future of Beverage Innovation in India",
+    intro:
+      "Coca-Cola's twin late-2026 Indian launches reveal two contrasting responses to shifting beverage preferences: reviving an iconic 1952 Indian heritage brand after 26 years (Gold Spot) while extending its flagship cola into a zero-sugar, zero-caffeine evening proposition (Zero Zero).",
+    contrastingStrategies: [
+      {
+        label: "STRATEGY A · HERITAGE REVIVAL",
+        title: "Gold Spot (Low-Sugar Nostalgia)",
+        desc: "Reintroduced Nov 25, 2026 after a 26-year hiatus in a 330ml can (₹60) with ~2g sugar/100ml—bridging 1980s 'The Zing Thing' memory holders and curious Gen-Z buyers."
+      },
+      {
+        label: "STRATEGY B · OCCASION EXTENSION",
+        title: "Coca-Cola Zero Zero (0 Sugar + 0 Caffeine)",
+        desc: "Introduced Nov 2026 (formal announcement Dec 2, 2026) at ₹100 MRP (₹85 intro) for 330ml—targeting guilt-free evening, movie, and after-work cola occasions."
+      }
+    ],
+    kpis: [
+      { value: "26 Yrs", label: "Gold Spot Comeback (2000 → Nov 2026)" },
+      { value: "~85%", label: "Less Sugar vs. Fanta (2g vs 13.7g/100ml)" },
+      { value: ">50%", label: "Fanta's Orange CSD Share (May 2025)" },
+      { value: "₹60 / ₹100", label: "330ml Can MRP (Gold Spot / Zero Zero)" },
+      { value: "3-Day", label: "'0000' Mystery DOOH Countdown" },
+      { value: "Q-Comm", label: "Digital-First Urban Launch Channels" }
+    ],
+
+    /* PILLAR 1: GOLD SPOT REVIVAL */
+    goldSpot: {
+      kicker: "01 / THE 26-YEAR COMEBACK",
+      title: "Gold Spot: Nostalgia Meets Low-Sugar Differentiation",
+      timeline: [
+        { year: "1952", phase: "Parle Origin", detail: "Launched in India by Parle; grew into one of the country's most recognizable orange carbonated beverages." },
+        { year: "1980s", phase: "'The Zing Thing'", detail: "Cemented youthful, colourful advertising recall and strong cultural identity across Indian households." },
+        { year: "1993", phase: "Coca-Cola Acquisition", detail: "Acquired by The Coca-Cola Company alongside Thums Up, Limca, and Maaza." },
+        { year: "2000", phase: "Discontinued for Fanta", detail: "Retired due to overlapping orange-CSD positioning as Coca-Cola prioritized its global Fanta brand." },
+        { year: "Nov 19, 2026", phase: "Sakshi & MS Dhoni Teaser", detail: "Birthday photos shared by Sakshi Dhoni (with WLDD social-agency curiosity strategy) sparked viral 'Did Gold Spot return?' chatter—without establishing a formal Dhoni ambassador contract." },
+        { year: "Nov 25, 2026", phase: "Official Relaunch", detail: "Returned after 26 years in a contemporary 330ml can format (₹60) with a low-sugar formulation (~2g/100ml)." }
+      ],
+      drivers: [
+        {
+          title: "Shifting Sugar Preferences",
+          desc: "Low- and no-sugar drinks hit a 5-year sales high in 2025 alongside surging Diet Coke demand."
+        },
+        {
+          title: "Pre-Built Nostalgia Equity",
+          desc: "Leverages deep multi-generational familiarity rather than spending years building brand awareness from scratch."
+        },
+        {
+          title: "Intensifying Competition",
+          desc: "Responds to Reliance's Campa and agile regional challengers by reclaiming an authentic Indian heritage asset."
+        }
+      ],
+      sugarComparison: {
+        goldSpotGrams: 2.0,
+        fantaGrams: 13.7,
+        reductionText: "~85% less sugar per 100 ml (reduced-sugar, not zero-sugar)",
+        nuance:
+          "Important Qualification: Reviving Gold Spot does NOT mean Fanta is failing. In May 2025, Coca-Cola India reported Fanta held >50% of India's orange CSD market with 5 consecutive years of double-digit growth. Gold Spot extends the orange portfolio toward sugar-conscious adults."
+      },
+      teaserPrinciples: [
+        { label: "Nostalgia", desc: "Reconnecting older consumers with childhood memories." },
+        { label: "Curiosity Marketing", desc: "Organic birthday-photo placement made scrollers ask: 'Wait, is that Gold Spot?'" },
+        { label: "Social Amplification", desc: "Earned online speculation built awareness before paid launch ads." },
+        { label: "Two-Generation Bridge", desc: "Familiarity creates value for parents; retro novelty sparks curiosity for Gen-Z." }
+      ]
+    },
+
+    /* PILLAR 2: ZERO ZERO & GURUGRAM CAMPAIGN */
+    zeroZero: {
+      kicker: "02 / OCCASION EXTENSION & LAUNCH ACTIVATION",
+      title: "Coca-Cola Zero Zero: Selling What Was Removed at a Premium",
+      productFacts: [
+        { label: "Proposition", value: "Zero Sugar · Zero Caffeine · Zero Calories (formal announcement Dec 2, 2026)" },
+        { label: "Target Occasion", value: "Evening & nighttime consumption—relaxing after work, movies, family time & social catch-ups" },
+        { label: "Formulation Reality", value: "Not 'just water': carbonated water, caramel colour, acidity regulators, sucralose, acesulfame potassium, preservatives & flavourings" },
+        { label: "Pricing Test", value: "330 ml can at ~₹100 MRP (₹85 introductory online price)—sitting at the premium end of Coke's cola range" }
+      ],
+      campaignSequence: [
+        {
+          step: "STAGE 01 · MYSTERY DOOH",
+          title: "3-Day '0000' Countdown",
+          detail: "Displayed four cryptic zeros on digital outdoor screens across Delhi, Gurugram & Mumbai with EssenceMediacom & Lemma's programmatic DOOH tech before revealing the product."
+        },
+        {
+          step: "STAGE 02 · EXPERIENTIAL",
+          title: "Worldmark Gurugram Reveal",
+          detail: "Culminated in a nighttime activation featuring a live countdown reveal, pyrotechnics, confetti, brand installations, tasting & creator participation (Diksha Rawat)."
+        },
+        {
+          step: "STAGE 03 · DIGITAL TRAVEL",
+          title: "Creator & Social Echo",
+          detail: "Creator reels and shared videos extended the physical reveal across India—turning curiosity into digital-first Zepto discovery."
+        }
+      ],
+      valueChallenge:
+        "Core Marketing Question: Will general Coca-Cola drinkers pay ₹85–₹100 simply because both sugar and caffeine were removed, or will Zero Zero remain a niche evening choice for caffeine-sensitive buyers? Repeat purchases at full ₹100 MRP—not curiosity trial—will decide."
+    },
+
+    /* PILLAR 3: QUICK COMMERCE & THE FANTA CANNIBALISATION DILEMMA */
+    cannibalisationAndChannels: {
+      kicker: "03 / QUICK-COMMERCE ROLLOUT & THE FANTA DILEMMA",
+      title: "Digital-First Velocity vs. Internal Portfolio Cannibalisation",
+      qcommStrategy: [
+        {
+          brand: "Gold Spot Rollout",
+          channels: "Blinkit, Swiggy Instamart, Zepto, Flipkart Minutes & Amazon Now",
+          note: "Quick-commerce-first strategy built for instant urban discovery."
+        },
+        {
+          brand: "Zero Zero Rollout",
+          channels: "Initial Zepto launch (Nov 27, 2026) in Bengaluru, Mumbai, Hyderabad & Delhi NCR",
+          note: "Controlled metro launch enabling rapid rating, pricing & repeat-order telemetry before mass retail."
+        }
+      ],
+      qcommCaveat:
+        "Analytical Limitation: Urban quick-commerce buyers represent early digital adopters, not the full Indian beverage market. Long-term scale still depends on broader retail beyond 330ml metro cans.",
+      auditCards: [
+        {
+          id: "fizz-card-1",
+          tag: "STRATEGIC DEBATE 01 · OFFICIAL VIEW VS. REALITY",
+          frontTitle: "Can Low-Sugar Positioning Truly Prevent Fanta Cannibalisation?",
+          frontSummary:
+            "An industry executive quoted by The Economic Times argued low/no-sugar positioning prevents Gold Spot from eating into Fanta. Yet both compete as orange carbonated drinks.",
+          xrayNote:
+            "FLASHLIGHT AUDIT: Positioning intent ≠ consumer segmentation. A sugar-conscious adult who drank Fanta yesterday can switch directly to Gold Spot's 2g/100ml can today.",
+          backTitle: "4 Drivers Making Partial Cannibalisation Likely",
+          points: [
+            "Overlapping Occasions: Both serve parties, meals, outings & everyday orange refreshment.",
+            "85% Sugar Gap: 2g/100ml vs. Fanta's 13.7g/100ml makes Gold Spot an obvious swap for calorie watchers.",
+            "Trusted Parent Umbrella: Consumers switch comfortably between familiar brands inside Coca-Cola's stable.",
+            "Adult Migration: Existing Fanta buyers aging into lower-sugar habits represent direct internal transfer."
+          ]
+        },
+        {
+          id: "fizz-card-2",
+          tag: "STRATEGIC DEBATE 02 · COEXISTENCE OUTCOME",
+          frontTitle: "Will Gold Spot Replace Fanta After Returning 26 Years Later?",
+          frontSummary:
+            "In 2000, Coca-Cola discontinued Gold Spot specifically to clear the runway for Fanta. Could history reverse in 2026?",
+          xrayNote:
+            "FLASHLIGHT AUDIT: Replacement is unlikely near-term—Fanta owns >50% orange CSD share and mass pack formats, while Gold Spot starts in ₹60 330ml cans.",
+          backTitle: "Most Likely Outcome: Coexistence + Trade-Off",
+          points: [
+            "Fanta defends mass-market youth volume across affordable pack sizes.",
+            "Gold Spot captures lapsed adults & former fans who quit high-sugar sodas.",
+            "Strategic Reframe: Partial cannibalisation is an intentional portfolio trade-off to keep sugar-conscious drinkers inside Coca-Cola rather than losing them to rivals."
+          ]
+        },
+        {
+          id: "fizz-card-3",
+          tag: "STRATEGIC DEBATE 03 · INCREMENTAL DEMAND TEST",
+          frontTitle: "Why Launch Buzz & Day-1 Orders Aren't Enough",
+          frontSummary:
+            "Both Sakshi Dhoni's viral photos and Zero Zero's '0000' Gurugram countdown generated massive social media curiosity.",
+          xrayNote:
+            "FLASHLIGHT AUDIT: Trial driven by ₹85 promo offers or nostalgia curiosity fades unless ₹60 (Gold Spot) and ₹100 (Zero Zero) earn habitual repeat orders.",
+          backTitle: "The True Success Metric: Incremental Demand",
+          points: [
+            "Gold Spot must convert nostalgic curiosity into young-consumer repeat habit despite ₹60 can price sensitivity.",
+            "Zero Zero must overcome taste skepticism and premium ₹100 price resistance for evening occasions.",
+            "Success = net category expansion, not merely reshuffling existing Coca-Cola buyers."
+          ]
+        }
+      ]
+    },
+
+    /* PILLAR 4: FUTURE SCENARIOS, KPIS & REFERENCES */
+    futureAndReferences: {
+      kicker: "04 / NEAR-FUTURE OUTLOOK, KPIS & RESEARCH SOURCES",
+      title: "Three Possible Scenarios & What Coca-Cola Must Track Next",
+      scenarios: [
+        {
+          product: "Gold Spot (330ml · ₹60)",
+          positive: "Nostalgia converts into habitual repeat demand and the ~85% reduced-sugar proposition attracts lapsed/new adult buyers.",
+          risk: "Partial cannibalisation of Fanta alongside limited adoption among younger consumers and ₹60 pack price friction.",
+          monitor: [
+            "Repeat purchase rate post-trial",
+            "New vs. returning lapsed consumers",
+            "Fanta-to-Gold Spot switching share",
+            "Expansion beyond Q-commerce cans",
+            "Adoption split across age cohorts"
+          ]
+        },
+        {
+          product: "Coca-Cola Zero Zero (330ml · ₹100 / ₹85)",
+          positive: "Caffeine-conscious urban consumers adopt it as a dedicated premium evening/nighttime cola ritual.",
+          risk: "Price resistance at ₹100 MRP and weak perceived differentiation vs. regular Zero Sugar or Diet Coke.",
+          monitor: [
+            "Repeat orders at full ₹100 MRP",
+            "Taste acceptance scores",
+            "Evening/nighttime occasion share",
+            "Price elasticity vs. Zero Sugar",
+            "Traction outside metro launch cities"
+          ]
+        }
+      ],
+      conclusionHeadline: "Portfolio Expansion vs. Demand Reshuffling",
+      conclusionText:
+        "Beyond the Fizz shows two distinct innovation playbooks inside one company: Gold Spot revives heritage through reduced-sugar nostalgia, while Zero Zero innovates by subtraction (zero sugar, zero caffeine) to unlock nighttime occasions. Their long-term value hinges not on launch publicity, but on generating repeat purchases and genuinely incremental demand while managing Fanta coexistence.",
+      references: [
+        { title: "Coca-Cola India — Gold Spot Is Back: The Zing Thing, Now in a Can", url: "https://www.coca-cola.com/in/en/media-center/gold-spot-is-back-the-zing-thing-now-in-a-can" },
+        { title: "Business Standard — Coca-Cola India Brings Back Gold Spot in Low-Sugar Variant After 26 Years", url: "https://www.business-standard.com/companies/news/coca-cola-india-brings-back-gold-spot-in-low-sugar-variant-after-26-years-126112501128_1.html" },
+        { title: "Economic Times — Return of the Zing: Why Is Coke Bringing Gold Spot Back?", url: "https://economictimes.indiatimes.com/industry/cons-products/food/return-of-the-zing-why-is-coke-bringing-gold-spot-back/articleshow/136408212.cms" },
+        { title: "Economic Times — Coca-Cola's Fanta-stic Move and Gold Spot's Revival", url: "https://economictimes.indiatimes.com/industry/cons-products/food/coca-cola-plans-a-fanta-stic-move-to-hit-the-gold-spot-in-fight-with-reliances-campa/articleshow/136092935.cms" },
+        { title: "Economic Times — MS Dhoni & Sakshi's Viral Gold Spot Photographs", url: "https://economictimes.indiatimes.com/magazines/panache/ms-dhoni-takes-his-car-out-for-a-hill-drive-sakshi-shares-photo-with-gold-spot-cans-what-connects-the-two-viral-pictures/articleshow/136126278.cms" },
+        { title: "Coca-Cola India — Fanta Product & Nutritional Information", url: "https://www.coca-cola.com/in/en/brands/fanta" },
+        { title: "Business Standard (ANI) — Coca-Cola Introduces Zero Zero in India", url: "https://www.business-standard.com/amp/content/press-releases-ani/coca-cola-introduces-zero-zero-in-india-to-widen-consumer-choice-126120200489_1.html" },
+        { title: "Adgully — Why Coca-Cola Made the Internet Play Detective", url: "https://www.adgully.com/post/24430/trendspotting-samay-rainas-youtube-feat-coke-keeps-india-guessing-the-bisleri-row" },
+        { title: "Media4Growth — Three-Day DOOH Countdown for Coca-Cola Zero Zero", url: "https://www.media4growth.com/dooh/campaigns-dooh/coca-cola-turns-mumbai-and-gurugram-into-a-three-day-teaser-for-coke-zero-zero-87837" },
+        { title: "NDTV Profit — Coca-Cola Zero Zero: Consumer & Retailer Reactions", url: "https://www.ndtvprofit.com/business/coca-cola-s-new-caffeine-free-drink-gets-mixed-responses-from-mumbai-retailers-12417722" },
+        { title: "Economic Times — India's Growing Low- and No-Sugar Beverage Market", url: "https://economictimes.indiatimes.com/industry/cons-products/food/indians-say-no-to-sweet-talk-carbonated-caffeinated-or-squeezed-more-more-people-prefer-low-or-no-sugar-drinks/articleshow/128273119.cms" },
+        { title: "Moneycontrol — Coca-Cola Bottler SLMG on Zero-Calorie Beverage Growth", url: "https://www.moneycontrol.com/news/business/coca-cola-bottler-slmg-sees-zero-calorie-drinks-contributing-up-to-6-of-sales-as-demand-surges-13947925.html" }
       ]
     }
   }

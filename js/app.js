@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_WORKS_KEY = 'imnu_marketing_portfolio_works_v4';
+  const STORAGE_WORKS_KEY = 'imnu_marketing_portfolio_works_v5';
   const STORAGE_PROFILE_KEY = 'imnu_marketing_portfolio_profile_v2';
   const STORAGE_THEME_KEY = 'imnu_marketing_portfolio_theme_v1';
 
@@ -343,12 +343,14 @@
     grid.classList.toggle('is-single', list.length === 1);
     grid.classList.toggle('is-two', list.length === 2);
     grid.innerHTML = list.map((w, idx) => {
-      const hasTab = Boolean(w.opensComparisonTab || w.opensSoulflowerTab);
+      const hasTab = Boolean(w.opensComparisonTab || w.opensSoulflowerTab || w.opensFizzTab);
       const ctaLabel = w.opensSoulflowerTab
         ? 'Open Brand Analysis Tab →'
         : w.opensComparisonTab
           ? 'Open Comparison Tab →'
-          : 'Dossier →';
+          : w.opensFizzTab
+            ? 'Open Product Launch Tab →'
+            : 'Dossier →';
       const followLabel = hasTab ? 'Open Full Case Study →' : 'Open Dossier →';
       return `
       <article class="work-card pour-item" data-pour-delay="${Math.min(idx * 70, 350)}" data-work-id="${escapeHtml(w.id)}" data-follow="${followLabel}" tabindex="0" role="button" aria-label="Read ${escapeHtml(w.title)}">
@@ -459,6 +461,11 @@
           <button type="button" class="btn-primary" id="dossier-jump-sf-tab">Open Full Soulflower Case Study Tab →</button>
         </div>
       ` : ''}
+      ${work.opensFizzTab ? `
+        <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-primary" id="dossier-jump-fizz-tab">Open Full Beyond the Fizz Tab →</button>
+        </div>
+      ` : ''}
     `;
 
     const jumpBtn = document.getElementById('dossier-jump-comp-tab');
@@ -473,6 +480,13 @@
       jumpSfBtn.addEventListener('click', () => {
         closeDossier();
         switchView('soulflower');
+      });
+    }
+    const jumpFizzBtn = document.getElementById('dossier-jump-fizz-tab');
+    if (jumpFizzBtn) {
+      jumpFizzBtn.addEventListener('click', () => {
+        closeDossier();
+        switchView('fizz');
       });
     }
 
@@ -763,20 +777,25 @@
     const overviewEl = document.getElementById('view-overview');
     const compEl = document.getElementById('view-comparison');
     const sfEl = document.getElementById('view-soulflower');
+    const fizzEl = document.getElementById('view-fizz');
     const compBtn = document.getElementById('open-comparison-tab-btn');
     const sfBtn = document.getElementById('open-soulflower-tab-btn');
-    if (!overviewEl || !compEl || !sfEl) return;
+    const fizzBtn = document.getElementById('open-fizz-tab-btn');
+    if (!overviewEl || !compEl || !sfEl || !fizzEl) return;
 
     appState.activeView = viewName;
     const isComp = viewName === 'comparison';
     const isSf = viewName === 'soulflower';
-    const isOverview = !isComp && !isSf;
+    const isFizz = viewName === 'fizz';
+    const isOverview = !isComp && !isSf && !isFizz;
 
     overviewEl.classList.toggle('hidden', !isOverview);
     compEl.classList.toggle('hidden', !isComp);
     sfEl.classList.toggle('hidden', !isSf);
+    fizzEl.classList.toggle('hidden', !isFizz);
     if (compBtn) compBtn.classList.toggle('is-active', isComp);
     if (sfBtn) sfBtn.classList.toggle('is-active', isSf);
+    if (fizzBtn) fizzBtn.classList.toggle('is-active', isFizz);
 
     if (scrollTargetSelector && isOverview) {
       const target = document.querySelector(scrollTargetSelector);
@@ -1444,7 +1463,7 @@
       });
     }
 
-    // Soulflower & Comparison Tab Triggers
+    // Soulflower, Comparison & Beyond the Fizz Tab Triggers
     const openCompTabBtn = document.getElementById('open-comparison-tab-btn');
     const heroCompBtn = document.getElementById('hero-open-comparison-btn');
     const labDeepBtn = document.getElementById('compare-lab-deep-btn');
@@ -1452,6 +1471,9 @@
     const openSfTabBtn = document.getElementById('open-soulflower-tab-btn');
     const heroSfBtn = document.getElementById('hero-open-soulflower-btn');
     const sfBackBtn = document.getElementById('sf-back-to-overview-btn');
+    const openFizzTabBtn = document.getElementById('open-fizz-tab-btn');
+    const heroFizzBtn = document.getElementById('hero-open-fizz-btn');
+    const fizzBackBtn = document.getElementById('fizz-back-to-overview-btn');
     const navBrandLink = document.getElementById('nav-brand-link');
 
     [openCompTabBtn, heroCompBtn, labDeepBtn].forEach((btn) => {
@@ -1472,7 +1494,16 @@
       }
     });
 
-    [backOverviewBtn, sfBackBtn].forEach((btn) => {
+    [openFizzTabBtn, heroFizzBtn].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (navLinks) navLinks.classList.remove('is-open');
+          switchView('fizz');
+        });
+      }
+    });
+
+    [backOverviewBtn, sfBackBtn, fizzBackBtn].forEach((btn) => {
       if (btn) btn.addEventListener('click', () => switchView('overview'));
     });
 
@@ -1904,6 +1935,329 @@
     });
   }
 
+  /* -------------------- DEDICATED BEYOND THE FIZZ TAB (COCA-COLA) -------------------- */
+  function renderFizzTab() {
+    const fz = Data.beyondFizzStudy;
+    if (!fz) return;
+
+    const heroEl = document.getElementById('fizz-study-hero');
+    const gsEl = document.getElementById('fizz-goldspot-section');
+    const zzEl = document.getElementById('fizz-zerozero-section');
+    const canSection = document.getElementById('fizz-cannibalisation-section');
+    const canInner = document.getElementById('fizz-cannibalisation-inner');
+    const futEl = document.getElementById('fizz-future-section');
+
+    if (heroEl) {
+      heroEl.innerHTML = `
+        <div class="comp-hero-top">
+          <div>
+            <span class="mono-tag">${escapeHtml(fz.kicker)}</span>
+            <h1 class="comp-main-title">${escapeHtml(fz.title)}: <em>Gold Spot Revival &amp; Zero Zero Launch</em></h1>
+          </div>
+          <span class="origin-pill is-custom">Product &amp; Portfolio Strategy</span>
+        </div>
+        <p class="comp-subtitle">${escapeHtml(fz.subtitle)}</p>
+        <p style="margin:0 0 1.25rem; color:var(--ink-secondary); max-width:74ch;">${escapeHtml(fz.intro)}</p>
+
+        <div class="comp-rq-grid">
+          ${fz.contrastingStrategies.map((s, idx) => `
+            <div class="comp-callout-box ${idx === 0 ? 'is-accent' : ''}">
+              <h3>${escapeHtml(s.label)}</h3>
+              <strong style="display:block; font-family:var(--font-serif); font-size:1.3rem; font-weight:400; margin-bottom:0.35rem;">${escapeHtml(s.title)}</strong>
+              <p>${escapeHtml(s.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="fizz-kpi-strip">
+          ${fz.kpis.map((k) => `
+            <div class="market-stat-card">
+              <strong>${escapeHtml(k.value)}</strong>
+              <span>${escapeHtml(k.label)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (gsEl && fz.goldSpot) {
+      const gs = fz.goldSpot;
+      const sc = gs.sugarComparison;
+      const gsPct = Math.round((sc.goldSpotGrams / sc.fantaGrams) * 100);
+      gsEl.innerHTML = `
+        <div class="comp-dim-header">
+          <div>
+            <span class="section-kicker">${escapeHtml(gs.kicker)}</span>
+            <h2>${escapeHtml(gs.title)}</h2>
+          </div>
+          <span class="mono-mini">1952 → 2000 → Nov 25, 2026</span>
+        </div>
+
+        <div class="sf-timeline-grid">
+          ${gs.timeline.map((t) => `
+            <article class="sf-timeline-node">
+              <span class="mono-tag">${escapeHtml(t.year)}</span>
+              <strong>${escapeHtml(t.phase)}</strong>
+              <p>${escapeHtml(t.detail)}</p>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="sugar-compare-card">
+          <div class="sku-audit-head">
+            <div>
+              <span class="mono-tag">NUTRITIONAL DIFFERENTIATION · SUGAR PER 100 ML</span>
+              <h3>Low-Sugar Gold Spot vs. Regular Fanta Orange</h3>
+            </div>
+            <span class="cat-pill">${escapeHtml(sc.reductionText)}</span>
+          </div>
+
+          <div class="sugar-bars-stack">
+            <div class="sugar-bar-row">
+              <strong>Gold Spot (2026 Can)</strong>
+              <div class="sugar-bar-track"><div class="sugar-bar-fill" style="width:${gsPct}%"></div></div>
+              <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent);">~${sc.goldSpotGrams}g / 100ml</span>
+            </div>
+            <div class="sugar-bar-row">
+              <strong>Regular Fanta Orange</strong>
+              <div class="sugar-bar-track"><div class="sugar-bar-fill is-fanta" style="width:100%"></div></div>
+              <span style="font-family:var(--font-mono); font-weight:700;">${sc.fantaGrams}g / 100ml</span>
+            </div>
+          </div>
+
+          <div class="evidence-callout">${escapeHtml(sc.nuance)}</div>
+        </div>
+
+        <div class="sf-innovation-grid" style="margin-bottom:1.25rem;">
+          ${gs.drivers.map((d) => `
+            <article class="pillar-eval-card">
+              <span class="mono-tag">REVIVAL DRIVER</span>
+              <strong>${escapeHtml(d.title)}</strong>
+              <p>${escapeHtml(d.desc)}</p>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="sf-pillars-4">
+          ${gs.teaserPrinciples.map((tp) => `
+            <article class="pillar-eval-card">
+              <span class="mono-tag">CAMPAIGN PRINCIPLE</span>
+              <strong>${escapeHtml(tp.label)}</strong>
+              <p>${escapeHtml(tp.desc)}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (zzEl && fz.zeroZero) {
+      const zz = fz.zeroZero;
+      zzEl.innerHTML = `
+        <div class="comp-dim-header">
+          <div>
+            <span class="section-kicker">${escapeHtml(zz.kicker)}</span>
+            <h2>${escapeHtml(zz.title)}</h2>
+          </div>
+          <span class="mono-mini">3-Day '0000' DOOH → Worldmark Gurugram</span>
+        </div>
+
+        <div class="comp-qa-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr)); margin-bottom:1.35rem;">
+          ${zz.productFacts.map((f) => `
+            <article class="comp-qa-card">
+              <span class="mono-tag">${escapeHtml(f.label)}</span>
+              <p style="margin-top:0.4rem;">${escapeHtml(f.value)}</p>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="sf-innovation-grid">
+          ${zz.campaignSequence.map((c) => `
+            <article class="sku-audit-card">
+              <div>
+                <span class="mono-tag">${escapeHtml(c.step)}</span>
+                <h3 style="margin:0.25rem 0 0.5rem; font-family:var(--font-serif); font-size:1.45rem; font-weight:400;">${escapeHtml(c.title)}</h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">${escapeHtml(c.detail)}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="evidence-callout">${escapeHtml(zz.valueChallenge)}</div>
+      `;
+    }
+
+    if (canInner && fz.cannibalisationAndChannels) {
+      const cc = fz.cannibalisationAndChannels;
+      canInner.innerHTML = `
+        <div class="section-head" style="margin-bottom:1.35rem;">
+          <div>
+            <span class="section-kicker">${escapeHtml(cc.kicker)}</span>
+            <h2 class="section-title">${escapeHtml(cc.title)}</h2>
+          </div>
+          <div class="flashlight-control-wrap">
+            <button type="button" class="btn-flashlight" id="fizz-flashlight-btn" aria-pressed="false">
+              <span class="bulb-icon">◉</span>
+              <span>Flashlight Audit Mode: <strong id="fizz-flashlight-status">OFF</strong></span>
+            </button>
+            <span class="control-hint">Click any card to Book-Flip · Turn on Flashlight for cannibalisation reality checks</span>
+          </div>
+        </div>
+
+        <div class="mfg-compare-grid" style="margin-bottom:1.1rem;">
+          ${cc.qcommStrategy.map((q) => `
+            <article class="sku-audit-card">
+              <div>
+                <span class="mono-tag">QUICK-COMMERCE LAUNCH</span>
+                <h3 style="margin:0.25rem 0 0.45rem; font-family:var(--font-serif); font-size:1.45rem; font-weight:400;">${escapeHtml(q.brand)}</h3>
+                <p style="margin:0 0 0.45rem; font-size:0.88rem;"><strong>Channels:</strong> ${escapeHtml(q.channels)}</p>
+                <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">${escapeHtml(q.note)}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="evidence-callout" style="margin-bottom:1.5rem;">${escapeHtml(cc.qcommCaveat)}</div>
+
+        <div class="evidence-flip-grid">
+          ${cc.auditCards.map((card) => `
+            <div class="flip-card is-evidence-flip" tabindex="0" role="button" aria-pressed="false" aria-label="Flip debate card: ${escapeHtml(card.frontTitle)}" data-follow="Book Flip Analysis ↻">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <div>
+                    <span class="mono-tag">${escapeHtml(card.tag)}</span>
+                    <h3 class="flip-title">${escapeHtml(card.frontTitle)}</h3>
+                    <p class="flip-body">${escapeHtml(card.frontSummary)}</p>
+                    <div class="xray-audit-box">${escapeHtml(card.xrayNote)}</div>
+                  </div>
+                  <div class="flip-hint">
+                    <span>FRONT: STRATEGIC QUESTION</span>
+                    <span>Flip for Evidence ↻</span>
+                  </div>
+                </div>
+
+                <div class="flip-face flip-back">
+                  <div>
+                    <span class="mono-tag">PORTFOLIO RISK ASSESSMENT</span>
+                    <h3 class="flip-title">${escapeHtml(card.backTitle)}</h3>
+                    <div class="evidence-mini-rows">
+                      ${card.points.map((pt) => `<div class="evidence-mini-row"><span>${escapeHtml(pt)}</span></div>`).join('')}
+                    </div>
+                  </div>
+                  <div class="flip-hint">
+                    <span>BACK: ANALYTICAL TAKEAWAY</span>
+                    <span>Flip Back ↺</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      canInner.querySelectorAll('.flip-card').forEach((card) => {
+        const toggleFlip = () => {
+          const flipped = card.classList.toggle('is-flipped');
+          card.setAttribute('aria-pressed', String(flipped));
+        };
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      });
+
+      if (window.PortfolioEffects && window.PortfolioEffects.bindFlashlightZone) {
+        window.PortfolioEffects.bindFlashlightZone(
+          canSection,
+          document.getElementById('fizz-flashlight-btn'),
+          document.getElementById('fizz-flashlight-status')
+        );
+      }
+    }
+
+    if (futEl && fz.futureAndReferences) {
+      const fr = fz.futureAndReferences;
+      futEl.innerHTML = `
+        <div class="comp-dim-header">
+          <div>
+            <span class="section-kicker">${escapeHtml(fr.kicker)}</span>
+            <h2>${escapeHtml(fr.title)}</h2>
+          </div>
+          <span class="mono-mini">Scenarios · KPIs · 12 Verified Citations</span>
+        </div>
+
+        <div class="fizz-scenario-grid">
+          ${fr.scenarios.map((s) => `
+            <article class="fizz-scenario-card">
+              <span class="mono-tag">SCENARIO OUTLOOK</span>
+              <h3 style="margin:0; font-family:var(--font-serif); font-size:1.55rem; font-weight:400;">${escapeHtml(s.product)}</h3>
+              <div class="fizz-outcome-pair">
+                <div class="fizz-outcome-box is-pos">
+                  <span>Positive Outcome</span>
+                  <p>${escapeHtml(s.positive)}</p>
+                </div>
+                <div class="fizz-outcome-box">
+                  <span>Main Risk</span>
+                  <p>${escapeHtml(s.risk)}</p>
+                </div>
+              </div>
+              <div>
+                <span class="mono-tag">WHAT COCA-COLA SHOULD MONITOR</span>
+                <ul class="investigation-points" style="margin-top:0.45rem;">
+                  ${s.monitor.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
+                </ul>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="verdict-ripple-panel" id="fizz-verdict-ripple-panel">
+          <canvas id="fizz-verdict-ripple-canvas" class="pond-ripple-canvas" aria-hidden="true"></canvas>
+          <div class="verdict-ripple-inner">
+            <span class="mono-tag">MARKETING CONCLUSION (CLICK FOR POND RIPPLE)</span>
+            <h3>${escapeHtml(fr.conclusionHeadline)}</h3>
+            <p style="margin:0; opacity:0.88; font-size:0.95rem;">${escapeHtml(fr.conclusionText)}</p>
+          </div>
+        </div>
+
+        <div class="fizz-refs-card">
+          <span class="mono-tag">RESEARCH REFERENCES (${fr.references.length} SOURCES)</span>
+          <div class="fizz-refs-grid">
+            ${fr.references.map((r, i) => `
+              <a class="fizz-ref-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">
+                <span><strong>${String(i + 1).padStart(2, '0')}.</strong> ${escapeHtml(r.title)}</span>
+                <span>↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (window.PortfolioEffects && window.PortfolioEffects.attachPondRipple) {
+        window.PortfolioEffects.attachPondRipple(
+          document.getElementById('fizz-verdict-ripple-panel'),
+          document.getElementById('fizz-verdict-ripple-canvas')
+        );
+      }
+    }
+
+    // Bind Beyond the Fizz Section Sub-Tab Filters
+    const fzTabs = document.querySelectorAll('#fizz-section-tabs .filter-pill');
+    fzTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fzTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.fizzFilter;
+        if (gsEl) gsEl.classList.toggle('hidden', mode !== 'all' && mode !== 'goldspot');
+        if (zzEl) zzEl.classList.toggle('hidden', mode !== 'all' && mode !== 'zerozero');
+        if (canSection) canSection.classList.toggle('hidden', mode !== 'all' && mode !== 'cannibalisation');
+        if (futEl) futEl.classList.toggle('hidden', mode !== 'all' && mode !== 'future');
+      });
+    });
+  }
+
   /* -------------------- BOOTSTRAP -------------------- */
   document.addEventListener('DOMContentLoaded', () => {
     renderProfileAndTelemetry();
@@ -1913,6 +2267,7 @@
     renderComparisonLab();
     renderComparisonTab();
     renderSoulflowerTab();
+    renderFizzTab();
     renderDecisions();
     renderAnalogies();
     renderFutureRadar();

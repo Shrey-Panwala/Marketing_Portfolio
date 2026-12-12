@@ -3341,6 +3341,149 @@ html[data-sunset="false"] .sunset-backdrop {
   gap: 1rem;
 }
 
+/* -------------------- BEYOND THE FIZZ: BEVERAGE CASE STUDY -------------------- */
+.fizz-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.sugar-compare-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
+  margin-bottom: 1.45rem;
+}
+
+.sugar-bars-stack {
+  display: grid;
+  gap: 0.95rem;
+  margin: 1rem 0;
+}
+
+.sugar-bar-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 90px;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.sugar-bar-track {
+  height: 14px;
+  border-radius: 99px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.sugar-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.sugar-bar-fill.is-fanta {
+  background: var(--ink-primary);
+  opacity: 0.72;
+}
+
+.fizz-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.fizz-scenario-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.fizz-outcome-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.fizz-outcome-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.fizz-outcome-box.is-pos {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.fizz-outcome-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.fizz-outcome-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.fizz-refs-card {
+  margin-top: 1.65rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
+}
+
+.fizz-refs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.fizz-ref-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.fizz-ref-link:hover {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+@media (max-width: 1120px) {
+  .glass-nav {
+    flex-wrap: wrap;
+    border-radius: var(--radius-md);
+  }
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.88rem;
+  }
+}
+
 /* -------------------- REDUCED MOTION -------------------- */
 html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
   animation-duration: 0.01ms !important;
@@ -3358,7 +3501,7 @@ html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::aft
   .hero-grid, .comparison-cards, .ripple-content-grid, .about-panel, .identity-panel,
   .comp-rq-grid, .comp-investigations-grid, .comp-landscape-grid,
   .ingredient-split-grid, .mfg-compare-grid, .sf-identity-grid, .sf-qcomm-grid,
-  .about-hub-grid {
+  .about-hub-grid, .fizz-scenario-grid, .fizz-refs-grid {
     grid-template-columns: 1fr;
   }
   .works-grid, .works-grid.is-two, .flip-grid, .analogy-cards-grid, .comp-qa-grid, .roadmap-grid,
@@ -3366,7 +3509,7 @@ html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::aft
   .sf-innovation-grid, .sf-soaps-grid, .sf-pillars-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .sf-kpi-strip, .sf-areas-grid {
+  .sf-kpi-strip, .sf-areas-grid, .fizz-kpi-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .comparison-bars, .comp-market-strip {
@@ -3400,7 +3543,8 @@ html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::aft
   .comp-qa-grid, .comp-market-strip, .roadmap-grid, .comp-matrix-head, .comp-matrix-row,
   .evidence-flip-grid, .three-pillars-row, .ing-row, .sf-kpi-strip, .sf-timeline-grid,
   .sf-transition-flow, .sf-areas-grid, .sf-innovation-grid, .sf-soaps-grid, .sf-pillars-4,
-  .sf-price-row, .sf-trans-row, .about-project-cards {
+  .sf-price-row, .sf-trans-row, .about-project-cards, .fizz-kpi-strip,
+  .fizz-outcome-pair, .sugar-bar-row {
     grid-template-columns: 1fr;
   }
   .comp-param-cell, .comp-brand-cell, .ing-group-name, .sf-trans-row > div {
