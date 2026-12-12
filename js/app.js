@@ -4,7 +4,7 @@
 
 (function () {
   const STORAGE_WORKS_KEY = 'imnu_marketing_portfolio_works_v4';
-  const STORAGE_PROFILE_KEY = 'imnu_marketing_portfolio_profile_v1';
+  const STORAGE_PROFILE_KEY = 'imnu_marketing_portfolio_profile_v2';
   const STORAGE_THEME_KEY = 'imnu_marketing_portfolio_theme_v1';
 
   const Data = window.PortfolioData;
@@ -14,6 +14,7 @@
     profile: loadProfile(),
     works: loadWorks(),
     activeView: 'overview',
+    activeAboutTab: 'overview',
     activeDimFilter: 'all',
     activeCategory: 'all',
     searchQuery: '',
@@ -79,34 +80,166 @@
     }, 3000);
   }
 
+  /* -------------------- TOP DYNAMIC ABOUT ME HUB -------------------- */
+  function renderAboutMeHub() {
+    const hub = document.getElementById('about-me-hub');
+    const am = Data.aboutMe;
+    const p = appState.profile;
+    if (!hub || !am) return;
+
+    const currentTab = am.tabs.find((t) => t.id === appState.activeAboutTab) || am.tabs[0];
+
+    let tabBodyHtml = '';
+    if (currentTab.id === 'overview') {
+      tabBodyHtml = `
+        <h3>${escapeHtml(currentTab.title)}</h3>
+        <p class="about-tab-lead">${escapeHtml(p.bio || currentTab.lead)}</p>
+        <div class="about-highlight-list">
+          ${currentTab.highlights.map((h) => `
+            <div class="about-highlight-item">
+              <span>${escapeHtml(h.label)}</span>
+              <strong>${escapeHtml(h.value)}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (currentTab.id === 'engineering') {
+      tabBodyHtml = `
+        <h3>${escapeHtml(currentTab.title)}</h3>
+        <p class="about-tab-lead">${escapeHtml(currentTab.lead)}</p>
+        <div class="about-skill-chips">
+          ${currentTab.skills.map((s) => `<span class="pillar-chip">${escapeHtml(s)}</span>`).join('')}
+        </div>
+        <div class="about-project-cards">
+          ${currentTab.projects.map((proj) => `
+            <article class="about-proj-card">
+              <span class="mono-tag">${escapeHtml(proj.tag)}</span>
+              <strong>${escapeHtml(proj.name)}</strong>
+              <p>${escapeHtml(proj.desc)}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      tabBodyHtml = `
+        <h3>${escapeHtml(currentTab.title)}</h3>
+        <p class="about-tab-lead">${escapeHtml(currentTab.lead)}</p>
+        <div class="about-project-cards">
+          ${currentTab.pillars.map((pil) => `
+            <article class="about-proj-card">
+              <span class="mono-tag">MARKETING EDGE</span>
+              <strong>${escapeHtml(pil.title)}</strong>
+              <p>${escapeHtml(pil.desc)}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    const actionLinks = [];
+    if (p.github) {
+      actionLinks.push(`<a class="btn-accent-sm" href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer">GitHub · Shrey-Panwala ↗</a>`);
+    }
+    if (p.linkedin) {
+      actionLinks.push(`<a class="btn-glass-sm" href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`);
+    }
+    if (p.email) {
+      actionLinks.push(`<a class="btn-glass-sm" href="mailto:${escapeHtml(p.email)}">Email</a>`);
+    }
+    actionLinks.push(`<button type="button" class="btn-ghost-sm" id="about-customize-btn">Edit Bio</button>`);
+
+    hub.innerHTML = `
+      <div class="about-hub-top">
+        <div>
+          <span class="section-kicker">${escapeHtml(am.kicker)}</span>
+          <h2 class="about-name-title">${escapeHtml(p.ownerName)} — <em>${escapeHtml(am.headline)}</em></h2>
+          <div class="about-role-strip">
+            ${am.roleBadges.map((b, idx) => `<span class="about-role-chip ${idx < 2 ? 'is-highlight' : ''}">${escapeHtml(b)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="about-connect-actions">
+          ${actionLinks.join('')}
+        </div>
+      </div>
+
+      <div class="about-hub-grid">
+        <div>
+          <div class="about-tabs-bar" role="tablist" aria-label="About Me Lenses">
+            ${am.tabs.map((t) => `
+              <button type="button" class="about-tab-btn ${t.id === currentTab.id ? 'active' : ''}" data-about-tab="${escapeHtml(t.id)}" role="tab" aria-selected="${t.id === currentTab.id}">
+                ${escapeHtml(t.label)}
+              </button>
+            `).join('')}
+          </div>
+          <div class="about-tab-panel" role="tabpanel">
+            ${tabBodyHtml}
+          </div>
+        </div>
+
+        <aside class="capability-card">
+          <div>
+            <span class="mono-tag">HYBRID SKILL TELEMETRY</span>
+            <h4>Code × Consumer Matrix</h4>
+          </div>
+          <div class="cap-meter-list">
+            ${am.capabilityMeters.map((m) => `
+              <div class="cap-meter-row">
+                <div class="cap-meter-meta">
+                  <span>${escapeHtml(m.label)}</span>
+                  <strong style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent);">${m.pct}%</strong>
+                </div>
+                <div class="cap-meter-track">
+                  <div class="cap-meter-fill" style="width:${m.pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="evidence-callout" style="background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.86);">
+            First-year IMNU MBA Marketing student combining B.Tech CSE engineering fluency with structured brand strategy.
+          </div>
+        </aside>
+      </div>
+    `;
+
+    hub.querySelectorAll('.about-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        appState.activeAboutTab = btn.dataset.aboutTab;
+        renderAboutMeHub();
+      });
+    });
+
+    const editBtn = document.getElementById('about-customize-btn');
+    if (editBtn) {
+      editBtn.addEventListener('click', openProfileModal);
+    }
+  }
+
+  function openProfileModal() {
+    const profileModal = document.getElementById('profile-modal');
+    const profileForm = document.getElementById('profile-form');
+    if (!profileModal || !profileForm) return;
+    profileForm.ownerName.value = appState.profile.ownerName || '';
+    profileForm.degreeBadge.value = appState.profile.degreeBadge || '';
+    profileForm.heroSubtitle.value = appState.profile.heroSubtitle || '';
+    profileForm.bio.value = appState.profile.bio || '';
+    profileForm.email.value = appState.profile.email || '';
+    profileForm.linkedin.value = appState.profile.linkedin || '';
+    if (profileForm.github) profileForm.github.value = appState.profile.github || '';
+    profileModal.classList.remove('hidden');
+  }
+
   /* -------------------- PROFILE & TELEMETRY -------------------- */
   function renderProfileAndTelemetry() {
     const p = appState.profile;
     const headerName = document.getElementById('header-owner-name');
     const degreeBadge = document.getElementById('hero-degree-badge');
     const heroSub = document.getElementById('hero-subtitle');
-    const aboutHeading = document.getElementById('about-owner-heading');
-    const aboutBio = document.getElementById('about-bio-text');
-    const contactLinks = document.getElementById('contact-links');
     const footerCredit = document.getElementById('footer-credit');
 
-    if (headerName) headerName.textContent = p.ownerName || 'Marketing Folio';
+    if (headerName) headerName.textContent = p.ownerName || 'Shrey Panwala';
     if (degreeBadge) degreeBadge.textContent = p.degreeBadge;
     if (heroSub) heroSub.textContent = p.heroSubtitle;
-    if (aboutHeading) aboutHeading.textContent = `${p.ownerName} — Marketing & Digital Transformation`;
-    if (aboutBio) aboutBio.textContent = p.bio;
     if (footerCredit) footerCredit.textContent = `${p.ownerName} · ${p.degreeBadge}`;
-
-    if (contactLinks) {
-      const links = [];
-      if (p.email) {
-        links.push(`<a class="contact-link-pill" href="mailto:${escapeHtml(p.email)}">Email: ${escapeHtml(p.email)}</a>`);
-      }
-      if (p.linkedin) {
-        links.push(`<a class="contact-link-pill" href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`);
-      }
-      contactLinks.innerHTML = links.join('');
-    }
 
     // Telemetry counts
     const totalWorks = appState.works.length;
@@ -1256,16 +1389,8 @@
     const openProfileBtns = ['hero-profile-btn', 'edit-profile-btn'];
     openProfileBtns.forEach((id) => {
       const btn = document.getElementById(id);
-      if (btn && profileModal && profileForm) {
-        btn.addEventListener('click', () => {
-          profileForm.ownerName.value = appState.profile.ownerName || '';
-          profileForm.degreeBadge.value = appState.profile.degreeBadge || '';
-          profileForm.heroSubtitle.value = appState.profile.heroSubtitle || '';
-          profileForm.bio.value = appState.profile.bio || '';
-          profileForm.email.value = appState.profile.email || '';
-          profileForm.linkedin.value = appState.profile.linkedin || '';
-          profileModal.classList.remove('hidden');
-        });
+      if (btn) {
+        btn.addEventListener('click', openProfileModal);
       }
     });
 
@@ -1287,10 +1412,12 @@
           heroSubtitle: profileForm.heroSubtitle.value.trim() || Data.defaultProfile.heroSubtitle,
           bio: profileForm.bio.value.trim() || Data.defaultProfile.bio,
           email: profileForm.email.value.trim(),
-          linkedin: profileForm.linkedin.value.trim()
+          linkedin: profileForm.linkedin.value.trim(),
+          github: profileForm.github ? profileForm.github.value.trim() : appState.profile.github
         };
         saveProfile();
         renderProfileAndTelemetry();
+        renderAboutMeHub();
         profileModal.classList.add('hidden');
         showToast('Profile updated!');
       });
@@ -1780,6 +1907,7 @@
   /* -------------------- BOOTSTRAP -------------------- */
   document.addEventListener('DOMContentLoaded', () => {
     renderProfileAndTelemetry();
+    renderAboutMeHub();
     renderSpotlight();
     renderWorksGrid();
     renderComparisonLab();

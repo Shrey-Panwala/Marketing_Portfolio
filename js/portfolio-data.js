@@ -6,14 +6,107 @@
 
 window.PortfolioData = {
   defaultProfile: {
-    ownerName: "Marketing Folio",
-    degreeBadge: "Marketing Major · Institute of Management, Nirma University (IMNU)  |  Minor: Digital Transformation & Analytics",
+    ownerName: "Shrey Panwala",
+    degreeBadge: "Integrated B.Tech CSE + MBA · 1st Year, IMNU | Major: Marketing · Minor: Digital Transformation & Analytics",
     heroSubtitle:
-      "An evolving marketing & digital analytics portfolio anchored in primary brand audits, formulation transparency investigations, competitive positioning, and evidence-backed strategy.",
+      "Bridging software engineering, ML/NLP, and digital analytics with consumer psychology and evidence-led brand strategy.",
     bio:
-      "Currently pursuing a Marketing Major at the Institute of Management, Nirma University (IMNU) with a Minor in Digital Transformation & Analytics — combining brand positioning and consumer trust analysis with structured evidence evaluation.",
-    email: "hello@example.com",
-    linkedin: "https://linkedin.com"
+      "Pursuing the Integrated B.Tech CSE + MBA program at Nirma University (currently First Year at the Institute of Management, Nirma University) with a Major in Marketing and a Minor in Digital Transformation & Analytics. Backed by hands-on experience in Machine Learning, Deep Learning, Natural Language Processing, and Software Development.",
+    email: "",
+    linkedin: "",
+    github: "https://github.com/Shrey-Panwala"
+  },
+
+  aboutMe: {
+    kicker: "ABOUT ME · CODE × CONSUMER STRATEGY",
+    headline: "Engineer by Training. Marketer by Choice.",
+    roleBadges: [
+      "Integrated B.Tech CSE + MBA · Nirma University",
+      "1st Year · Institute of Management (IMNU)",
+      "Major: Marketing",
+      "Minor: Digital Transformation & Analytics"
+    ],
+    tabs: [
+      {
+        id: "overview",
+        label: "01 · Dual-Degree Identity",
+        title: "Where Computer Science Meets Brand Strategy",
+        lead:
+          "As an Integrated B.Tech CSE + MBA student at Nirma University—now in my First Year at the Institute of Management, Nirma University (IMNU)—I approach marketing from both sides of the modern digital economy: how products are built with code and AI, and why consumers trust, choose, and stay loyal to brands.",
+        highlights: [
+          {
+            label: "Academic Track",
+            value: "Integrated B.Tech (CSE) + MBA · Nirma University (Year 1 MBA, IMNU)"
+          },
+          {
+            label: "Specialization",
+            value: "Marketing Major · Minor in Digital Transformation & Analytics"
+          },
+          {
+            label: "Core Advantage",
+            value: "Translating technical data, ML models & product mechanics into clear consumer positioning"
+          }
+        ]
+      },
+      {
+        id: "engineering",
+        label: "02 · AI, ML & GitHub",
+        title: "Technical Foundation in ML, Deep Learning, NLP & Software",
+        lead:
+          "Before pivoting into my MBA Marketing Major, my B.Tech CSE track built hands-on depth across Machine Learning, Deep Learning, Natural Language Processing (NLP), and full-lifecycle Software Development.",
+        skills: [
+          "Machine Learning",
+          "Deep Learning",
+          "Natural Language Processing (NLP)",
+          "Software Development",
+          "Federated Learning & Analytics"
+        ],
+        projects: [
+          {
+            name: "smart-traffic-intelligence",
+            tag: "GitHub Repository",
+            desc: "Applied machine learning and intelligent automated systems engineering for traffic analysis."
+          },
+          {
+            name: "Digital_Farming",
+            tag: "GitHub Repository",
+            desc: "Data-driven soil health analysis and fertilizer optimization system."
+          },
+          {
+            name: "FedQ-Fraud (MobiHoc Publication)",
+            tag: "Research Co-Author",
+            desc: "Co-authored 'FedQ-Fraud: A Quantum-Enforced Federated Learning Framework for Financial Fraud Detection'."
+          }
+        ]
+      },
+      {
+        id: "marketing",
+        label: "03 · Marketing × Analytics Edge",
+        title: "How Engineering Rigor Elevates My Brand Audits",
+        lead:
+          "Modern marketing isn't just creative slogans—it is evidence triangulation, SKU-level analytics, regulatory literacy, and digital funnel execution. Every portfolio study combines creative brand thinking with analytical proof.",
+        pillars: [
+          {
+            title: "Evidence-First Brand Audits",
+            desc: "Cross-checking official D2C product pages against physical labels, INCI databases, and CCPA/CDSCO rules."
+          },
+          {
+            title: "Digital Transformation Lens",
+            desc: "Evaluating quick-commerce SKU footprints, marketplace discovery UX, quizzes, and omnichannel scaling."
+          },
+          {
+            title: "Creative Brand Storytelling",
+            desc: "Deconstructing category color codes, Farm-to-Face positioning, and ingredient-led differentiation."
+          }
+        ]
+      }
+    ],
+    capabilityMeters: [
+      { label: "Brand Strategy & Positioning", pct: 92 },
+      { label: "Digital Transformation & Analytics", pct: 94 },
+      { label: "ML / Deep Learning / NLP", pct: 90 },
+      { label: "Software & Web Engineering", pct: 88 }
+    ]
   },
 
   works: [
