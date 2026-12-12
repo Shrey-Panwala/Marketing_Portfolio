@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/jpeg" href="assets/brand-emblem.jpg" />
+  <link rel="apple-touch-icon" href="assets/brand-emblem.jpg" />
 </head>
 <body>
   <!-- Hidden SVG Filters for Authentic Liquid Glass Specular Refraction -->
@@ -33,6 +35,7 @@
     <div class="shutter-slat"></div>
     <div class="shutter-slat"></div>
     <div class="shutter-badge">
+      <img class="shutter-emblem" src="assets/brand-emblem.jpg" alt="" width="148" height="148" />
       <span class="mono-label">PORTFOLIO STUDIO · IMNU</span>
     </div>
   </div>
@@ -49,7 +52,13 @@
   <header class="site-header">
     <nav class="glass-nav liquid-glass" aria-label="Primary Navigation">
       <a href="#hero" class="nav-brand" id="nav-brand-link">
-        <span class="brand-mark">M×D</span>
+        <img
+          class="brand-logo"
+          src="assets/brand-emblem.jpg"
+          width="52"
+          height="52"
+          alt="Brandmastery emblem"
+        />
         <span class="brand-name" id="header-owner-name">Marketing Folio</span>
       </a>
 
@@ -92,9 +101,18 @@
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy pour-item">
-          <div class="academic-pill">
-            <span class="pulse-indicator"></span>
-            <span id="hero-degree-badge">Marketing Major · IMNU &nbsp;|&nbsp; Minor: Digital Transformation &amp; Analytics</span>
+          <div class="hero-identity">
+            <img
+              class="hero-emblem"
+              src="assets/brand-emblem.jpg"
+              width="168"
+              height="168"
+              alt="Brandmastery emblem: a wizard commanding a universe of brands from an open book"
+            />
+            <div class="academic-pill">
+              <span class="pulse-indicator"></span>
+              <span id="hero-degree-badge">Marketing Major · IMNU &nbsp;|&nbsp; Minor: Digital Transformation &amp; Analytics</span>
+            </div>
           </div>
 
           <h1 class="hero-title">
@@ -178,6 +196,40 @@
             <span class="mono-mini" id="active-theme-label">Cream · Ink · Burnt Orange</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIGNATURE IDENTITY / LOGO CONCEPT ==================== -->
+    <section id="signature-identity" class="section-block identity-section">
+      <div class="container">
+        <article class="identity-panel liquid-glass pour-item" aria-labelledby="identity-heading">
+          <figure class="identity-emblem-frame">
+            <img
+              class="identity-emblem"
+              src="assets/brand-emblem.jpg"
+              width="340"
+              height="340"
+              alt="Circular Brandmastery emblem showing a wizard, an open book, and orbiting brand marks"
+            />
+          </figure>
+          <div class="identity-copy">
+            <span class="section-kicker">SIGNATURE IDENTITY</span>
+            <h2 class="identity-heading" id="identity-heading">The wizard, the book, and the brand universe</h2>
+            <p class="identity-lead">
+              The emblem is this portfolio’s signature identity: a strategist in wizard’s robes —
+              close in spirit to Doctor Strange — holding the orbit of global brands in both hands.
+              Nike, Apple, Netflix, Starbucks, Amazon, McDonald’s, Coca-Cola, and Meta circle like
+              a solar system, while an open book of knowledge fuels the spell.
+            </p>
+            <p class="identity-quote">
+              The wizard is controlling the brand universe, while the book represents the knowledge behind that control.
+            </p>
+            <p class="identity-note">
+              That is the point of the work here: brands are not mysteries to be worshipped. They are systems
+              that can be studied, compared, and redirected — if you have the research to command them.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -490,7 +542,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span id="footer-credit">Institute of Management, Nirma University · Marketing × Digital Transformation &amp; Analytics</span>
+      <div class="footer-brand">
+        <img class="footer-emblem" src="assets/brand-emblem.jpg" width="44" height="44" alt="" />
+        <span id="footer-credit">Institute of Management, Nirma University · Marketing × Digital Transformation &amp; Analytics</span>
+      </div>
       <span class="mono-mini">Built for ongoing brand teardowns, analogies &amp; product forecasts</span>
     </div>
   </footer>
