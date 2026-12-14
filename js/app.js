@@ -3,16 +3,15 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_WORKS_KEY = 'imnu_marketing_portfolio_works_v5';
-  const STORAGE_PROFILE_KEY = 'imnu_marketing_portfolio_profile_v2';
   const STORAGE_THEME_KEY = 'imnu_marketing_portfolio_theme_v1';
 
   const Data = window.PortfolioData;
   if (!Data) return;
 
+  /* Read-only public state: content is authored in js/portfolio-data.js only */
   const appState = {
-    profile: loadProfile(),
-    works: loadWorks(),
+    profile: Object.freeze({ ...Data.defaultProfile }),
+    works: Object.freeze(structuredClone(Data.works)),
     activeView: 'overview',
     activeAboutTab: 'overview',
     activeDimFilter: 'all',
@@ -24,40 +23,6 @@
     activeHorizonIdx: 0,
     activeDossierId: null
   };
-
-  /* -------------------- STORAGE HELPERS -------------------- */
-  function loadWorks() {
-    try {
-      const raw = localStorage.getItem(STORAGE_WORKS_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (_) { /* ignore storage errors */ }
-    return structuredClone(Data.works);
-  }
-
-  function saveWorks() {
-    try {
-      localStorage.setItem(STORAGE_WORKS_KEY, JSON.stringify(appState.works));
-    } catch (_) { /* ignore */ }
-  }
-
-  function loadProfile() {
-    try {
-      const raw = localStorage.getItem(STORAGE_PROFILE_KEY);
-      if (raw) {
-        return { ...Data.defaultProfile, ...JSON.parse(raw) };
-      }
-    } catch (_) { /* ignore */ }
-    return { ...Data.defaultProfile };
-  }
-
-  function saveProfile() {
-    try {
-      localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(appState.profile));
-    } catch (_) { /* ignore */ }
-  }
 
   /* -------------------- UTILITIES -------------------- */
   function escapeHtml(str) {
@@ -93,7 +58,7 @@
     if (currentTab.id === 'overview') {
       tabBodyHtml = `
         <h3>${escapeHtml(currentTab.title)}</h3>
-        <p class="about-tab-lead">${escapeHtml(p.bio || currentTab.lead)}</p>
+        <p class="about-tab-lead">${escapeHtml(currentTab.lead)}</p>
         <div class="about-highlight-list">
           ${currentTab.highlights.map((h) => `
             <div class="about-highlight-item">
@@ -146,7 +111,6 @@
     if (p.email) {
       actionLinks.push(`<a class="btn-glass-sm" href="mailto:${escapeHtml(p.email)}">Email</a>`);
     }
-    actionLinks.push(`<button type="button" class="btn-ghost-sm" id="about-customize-btn">Edit Bio</button>`);
 
     hub.innerHTML = `
       <div class="about-hub-top">
@@ -195,7 +159,7 @@
             `).join('')}
           </div>
           <div class="evidence-callout" style="background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.86);">
-            First-year IMNU MBA Marketing student combining B.Tech CSE engineering fluency with structured brand strategy.
+            Primary brand audits, formulation checks, and strategic comparisons — curated in source code.
           </div>
         </aside>
       </div>
@@ -207,25 +171,6 @@
         renderAboutMeHub();
       });
     });
-
-    const editBtn = document.getElementById('about-customize-btn');
-    if (editBtn) {
-      editBtn.addEventListener('click', openProfileModal);
-    }
-  }
-
-  function openProfileModal() {
-    const profileModal = document.getElementById('profile-modal');
-    const profileForm = document.getElementById('profile-form');
-    if (!profileModal || !profileForm) return;
-    profileForm.ownerName.value = appState.profile.ownerName || '';
-    profileForm.degreeBadge.value = appState.profile.degreeBadge || '';
-    profileForm.heroSubtitle.value = appState.profile.heroSubtitle || '';
-    profileForm.bio.value = appState.profile.bio || '';
-    profileForm.email.value = appState.profile.email || '';
-    profileForm.linkedin.value = appState.profile.linkedin || '';
-    if (profileForm.github) profileForm.github.value = appState.profile.github || '';
-    profileModal.classList.remove('hidden');
   }
 
   /* -------------------- PROFILE & TELEMETRY -------------------- */
@@ -234,12 +179,10 @@
     const headerName = document.getElementById('header-owner-name');
     const degreeBadge = document.getElementById('hero-degree-badge');
     const heroSub = document.getElementById('hero-subtitle');
-    const footerCredit = document.getElementById('footer-credit');
 
     if (headerName) headerName.textContent = p.ownerName || 'Shrey Panwala';
     if (degreeBadge) degreeBadge.textContent = p.degreeBadge;
     if (heroSub) heroSub.textContent = p.heroSubtitle;
-    if (footerCredit) footerCredit.textContent = `${p.ownerName} · ${p.degreeBadge}`;
 
     // Telemetry counts
     const totalWorks = appState.works.length;
@@ -277,28 +220,39 @@
     const brands = document.getElementById('spotlight-brands');
     const openBtn = document.getElementById('spotlight-open-btn');
 
-    if (cat) cat.textContent = featured.category;
-    if (badge) badge.textContent = featured.isSample ? 'Sample Framework' : 'Published Entry';
+    if (cat) cat.textContent = `FEATURED CASE STUDY · ${featured.category}`;
+    if (badge) badge.textContent = featured.date || 'Featured';
     if (title) title.textContent = featured.title;
     if (excerpt) excerpt.textContent = featured.summary;
-    if (brands) brands.textContent = `${featured.brands} · ${featured.concept}`;
+    if (brands) brands.textContent = `Focus: ${featured.concept}`;
 
     if (metrics) {
       metrics.innerHTML = `
         <div class="spot-metric-item">
-          <span>Impact Conviction</span>
+          <span>Conviction Score</span>
           <strong>${escapeHtml(featured.impactScore)}/100</strong>
         </div>
         <div class="spot-metric-item">
-          <span>Analytics Focus</span>
-          <strong style="font-size:0.86rem; line-height:1.25; color: var(--ink-on-dark);">${escapeHtml((featured.tags && featured.tags[0]) || 'Strategy')} · ${escapeHtml((featured.tags && featured.tags[1]) || 'Analytics')}</strong>
+          <span>Analytical Scope</span>
+          <strong style="font-size:0.86rem; line-height:1.25; color: var(--ink-on-dark);">${escapeHtml(featured.spotlightScope || 'Product Innovation · Formulation & Channel Audit')}</strong>
         </div>
       `;
     }
 
-    const openFeatured = () => openDossier(featured.id);
+    const openFeatured = () => {
+      if (featured.opensSoulflowerTab) {
+        switchView('soulflower');
+      } else if (featured.opensComparisonTab) {
+        switchView('comparison');
+      } else if (featured.opensFizzTab) {
+        switchView('fizz');
+      } else {
+        openDossier(featured.id);
+      }
+    };
     if (card) card.onclick = openFeatured;
     if (openBtn) {
+      openBtn.textContent = 'Open Full Study →';
       openBtn.onclick = (e) => {
         e.stopPropagation();
         openFeatured();
@@ -407,19 +361,13 @@
     const modal = document.getElementById('dossier-modal');
     const badges = document.getElementById('dossier-modal-badges');
     const body = document.getElementById('dossier-modal-body');
-    const delBtn = document.getElementById('dossier-delete-btn');
     if (!modal || !body) return;
 
     if (badges) {
       badges.innerHTML = `
         <span class="cat-pill">${escapeHtml(work.category)}</span>
-        <span class="origin-pill ${work.isSample ? '' : 'is-custom'}">${work.isSample ? 'Sample Framework (Editable)' : 'Published Entry'}</span>
         <span class="mono-mini">Score: ${escapeHtml(work.impactScore)}/100</span>
       `;
-    }
-
-    if (delBtn) {
-      delBtn.classList.toggle('hidden', appState.works.length <= 1);
     }
 
     body.innerHTML = `
@@ -1239,31 +1187,8 @@
     });
   }
 
-  /* -------------------- COMPOSER & PROFILE MODALS -------------------- */
-  function exportDataFile() {
-    const exported = {
-      ...Data,
-      defaultProfile: appState.profile,
-      works: appState.works
-    };
-    const fileContent =
-      `/* Exported Portfolio Data (${new Date().toISOString()}) */\n\n` +
-      `window.PortfolioData = ${JSON.stringify(exported, null, 2)};\n`;
-
-    const blob = new Blob([fileContent], { type: 'application/javascript' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'portfolio-data.js';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Exported portfolio-data.js — drop into /js/ to persist permanently!');
-  }
-
+  /* -------------------- READ-ONLY CONTROLS & NAVIGATION -------------------- */
   function initModalsAndControls() {
-    // Filter pills
     document.querySelectorAll('#category-filters .filter-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('#category-filters .filter-pill').forEach((p) => p.classList.remove('active'));
@@ -1300,149 +1225,16 @@
       });
     }
 
-    // Dossier Modal
     const dossierModal = document.getElementById('dossier-modal');
     const closeDossierBtn = document.getElementById('close-dossier-btn');
-    const deleteDossierBtn = document.getElementById('dossier-delete-btn');
     if (closeDossierBtn) closeDossierBtn.addEventListener('click', closeDossier);
     if (dossierModal) {
       dossierModal.addEventListener('click', (e) => {
         if (e.target === dossierModal) closeDossier();
       });
     }
-    if (deleteDossierBtn) {
-      deleteDossierBtn.addEventListener('click', () => {
-        if (!appState.activeDossierId || appState.works.length <= 1) return;
-        appState.works = appState.works.filter((w) => w.id !== appState.activeDossierId);
-        saveWorks();
-        closeDossier();
-        renderProfileAndTelemetry();
-        renderSpotlight();
-        renderWorksGrid();
-        showToast('Entry removed from portfolio.');
-      });
-    }
 
-    // Composer Modal
-    const composerModal = document.getElementById('composer-modal');
-    const composerForm = document.getElementById('composer-form');
-    const openComposerBtns = ['open-composer-btn', 'hero-add-btn', 'footer-add-work-btn'];
-    openComposerBtns.forEach((id) => {
-      const btn = document.getElementById(id);
-      if (btn && composerModal) {
-        btn.addEventListener('click', () => composerModal.classList.remove('hidden'));
-      }
-    });
-
-    const closeComposerBtn = document.getElementById('close-composer-btn');
-    if (closeComposerBtn && composerModal) {
-      closeComposerBtn.addEventListener('click', () => composerModal.classList.add('hidden'));
-    }
-    if (composerModal) {
-      composerModal.addEventListener('click', (e) => {
-        if (e.target === composerModal) composerModal.classList.add('hidden');
-      });
-    }
-
-    if (composerForm) {
-      composerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fd = new FormData(composerForm);
-        const newWork = {
-          id: `work-${Date.now()}`,
-          isSample: false,
-          featured: true,
-          category: String(fd.get('category')),
-          brands: String(fd.get('brands')).trim(),
-          title: String(fd.get('title')).trim(),
-          concept: String(fd.get('concept')).trim(),
-          impactScore: Math.min(100, Math.max(1, Number(fd.get('impactScore')) || 85)),
-          date: new Date().toISOString().slice(0, 10),
-          summary: String(fd.get('summary')).trim(),
-          alternativeMove: String(fd.get('alternativeMove')).trim(),
-          analyticsLens: String(fd.get('analyticsLens')).trim(),
-          futureImpact: String(fd.get('futureImpact')).trim(),
-          tags: String(fd.get('tags') || '')
-            .split(',')
-            .map((t) => t.trim())
-            .filter(Boolean)
-        };
-
-        // Unfeature previous so new work takes spotlight
-        appState.works.forEach((w) => { w.featured = false; });
-        appState.works.unshift(newWork);
-        saveWorks();
-        composerForm.reset();
-        composerModal.classList.add('hidden');
-
-        renderProfileAndTelemetry();
-        renderSpotlight();
-        renderWorksGrid();
-        showToast('New marketing work published to your portfolio!');
-      });
-    }
-
-    // Export & Reset
-    const exportBtns = ['export-data-btn', 'composer-export-btn'];
-    exportBtns.forEach((id) => {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', exportDataFile);
-    });
-
-    const resetBtn = document.getElementById('composer-reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        appState.works = structuredClone(Data.works);
-        saveWorks();
-        renderProfileAndTelemetry();
-        renderSpotlight();
-        renderWorksGrid();
-        if (composerModal) composerModal.classList.add('hidden');
-        showToast('Restored starter template works.');
-      });
-    }
-
-    // Profile Modal
-    const profileModal = document.getElementById('profile-modal');
-    const profileForm = document.getElementById('profile-form');
-    const openProfileBtns = ['hero-profile-btn', 'edit-profile-btn'];
-    openProfileBtns.forEach((id) => {
-      const btn = document.getElementById(id);
-      if (btn) {
-        btn.addEventListener('click', openProfileModal);
-      }
-    });
-
-    const closeProfileBtn = document.getElementById('close-profile-btn');
-    if (closeProfileBtn && profileModal) {
-      closeProfileBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
-    }
-    if (profileModal) {
-      profileModal.addEventListener('click', (e) => {
-        if (e.target === profileModal) profileModal.classList.add('hidden');
-      });
-    }
-    if (profileForm) {
-      profileForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        appState.profile = {
-          ownerName: profileForm.ownerName.value.trim() || Data.defaultProfile.ownerName,
-          degreeBadge: profileForm.degreeBadge.value.trim() || Data.defaultProfile.degreeBadge,
-          heroSubtitle: profileForm.heroSubtitle.value.trim() || Data.defaultProfile.heroSubtitle,
-          bio: profileForm.bio.value.trim() || Data.defaultProfile.bio,
-          email: profileForm.email.value.trim(),
-          linkedin: profileForm.linkedin.value.trim(),
-          github: profileForm.github ? profileForm.github.value.trim() : appState.profile.github
-        };
-        saveProfile();
-        renderProfileAndTelemetry();
-        renderAboutMeHub();
-        profileModal.classList.add('hidden');
-        showToast('Profile updated!');
-      });
-    }
-
-    // Mobile Menu & Escape Close
+    // Footer & case study tab triggers (read-only navigation only)
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
     if (mobileBtn && navLinks) {
@@ -1463,20 +1255,36 @@
       });
     }
 
-    // Soulflower, Comparison & Beyond the Fizz Tab Triggers
-    const openCompTabBtn = document.getElementById('open-comparison-tab-btn');
-    const heroCompBtn = document.getElementById('hero-open-comparison-btn');
+    // Active section highlight in top navigation
+    const sectionIds = ['about', 'hero', 'works', 'compare', 'signature-identity', 'site-footer'];
+    if ('IntersectionObserver' in window && navLinks) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && appState.activeView === 'overview') {
+            const id = entry.target.id;
+            navLinks.querySelectorAll('a').forEach((a) => {
+              a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -50% 0px', threshold: 0 });
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) navObserver.observe(el);
+      });
+    }
+
+    // Soulflower, Comparison & Beyond the Fizz Tab Triggers (Lab and Footer)
     const labDeepBtn = document.getElementById('compare-lab-deep-btn');
+    const footerCompBtn = document.getElementById('footer-open-comparison-btn');
     const backOverviewBtn = document.getElementById('back-to-overview-btn');
-    const openSfTabBtn = document.getElementById('open-soulflower-tab-btn');
-    const heroSfBtn = document.getElementById('hero-open-soulflower-btn');
+    const footerSfBtn = document.getElementById('footer-open-soulflower-btn');
     const sfBackBtn = document.getElementById('sf-back-to-overview-btn');
-    const openFizzTabBtn = document.getElementById('open-fizz-tab-btn');
-    const heroFizzBtn = document.getElementById('hero-open-fizz-btn');
+    const footerFizzBtn = document.getElementById('footer-open-fizz-btn');
     const fizzBackBtn = document.getElementById('fizz-back-to-overview-btn');
     const navBrandLink = document.getElementById('nav-brand-link');
 
-    [openCompTabBtn, heroCompBtn, labDeepBtn].forEach((btn) => {
+    [labDeepBtn, footerCompBtn].forEach((btn) => {
       if (btn) {
         btn.addEventListener('click', () => {
           if (navLinks) navLinks.classList.remove('is-open');
@@ -1485,23 +1293,19 @@
       }
     });
 
-    [openSfTabBtn, heroSfBtn].forEach((btn) => {
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (navLinks) navLinks.classList.remove('is-open');
-          switchView('soulflower');
-        });
-      }
-    });
+    if (footerSfBtn) {
+      footerSfBtn.addEventListener('click', () => {
+        if (navLinks) navLinks.classList.remove('is-open');
+        switchView('soulflower');
+      });
+    }
 
-    [openFizzTabBtn, heroFizzBtn].forEach((btn) => {
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (navLinks) navLinks.classList.remove('is-open');
-          switchView('fizz');
-        });
-      }
-    });
+    if (footerFizzBtn) {
+      footerFizzBtn.addEventListener('click', () => {
+        if (navLinks) navLinks.classList.remove('is-open');
+        switchView('fizz');
+      });
+    }
 
     [backOverviewBtn, sfBackBtn, fizzBackBtn].forEach((btn) => {
       if (btn) btn.addEventListener('click', () => switchView('overview'));
@@ -1519,8 +1323,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDossier();
-        if (composerModal) composerModal.classList.add('hidden');
-        if (profileModal) profileModal.classList.add('hidden');
         const drawer = document.getElementById('theme-lab-drawer');
         if (drawer) drawer.classList.add('hidden');
       }

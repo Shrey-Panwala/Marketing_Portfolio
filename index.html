@@ -36,7 +36,7 @@
     <div class="shutter-slat"></div>
     <div class="shutter-badge">
       <img class="shutter-emblem" src="assets/brand-emblem.jpg" alt="" width="148" height="148" />
-      <span class="mono-label">PORTFOLIO STUDIO · IMNU</span>
+      <span class="mono-label">Institute of Management, Nirma University</span>
     </div>
   </div>
 
@@ -64,35 +64,17 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#about" data-nav-view="overview">About Me</a></li>
-        <li><a href="#works" data-nav-view="overview">Works</a></li>
-        <li>
-          <button type="button" class="nav-tab-btn" id="open-soulflower-tab-btn" data-nav-view="soulflower">
-            <span>Brand Analysis</span>
-            <span class="nav-live-badge">Soulflower</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="nav-tab-btn" id="open-comparison-tab-btn" data-nav-view="comparison">
-            <span>Comparison</span>
-            <span class="nav-live-badge">NH×JH</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="nav-tab-btn" id="open-fizz-tab-btn" data-nav-view="fizz">
-            <span>Product Launch</span>
-            <span class="nav-live-badge">Coke</span>
-          </button>
-        </li>
+        <li><a href="#hero" data-nav-view="overview">Thesis</a></li>
+        <li><a href="#works" data-nav-view="overview">Portfolio</a></li>
         <li><a href="#compare" data-nav-view="overview">Scorecard</a></li>
+        <li><a href="#signature-identity" data-nav-view="overview">Identity</a></li>
+        <li><a href="#site-footer" data-nav-view="overview">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
         <button type="button" class="btn-glass-sm" id="open-theme-lab-btn" aria-expanded="false" aria-controls="theme-lab-drawer">
           <span class="dot-accent"></span>
-          <span>Theme &amp; FX</span>
-        </button>
-        <button type="button" class="btn-accent-sm" id="open-composer-btn">
-          + Add Work
+          <span class="theme-btn-label">Theme</span>
         </button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span>
@@ -118,7 +100,7 @@
         <div class="hero-copy pour-item">
           <div class="academic-pill">
             <span class="pulse-indicator"></span>
-            <span id="hero-degree-badge">Marketing Major · IMNU &nbsp;|&nbsp; Minor: Digital Transformation &amp; Analytics</span>
+            <span id="hero-degree-badge">Published brand audits · Competitive comparisons · Launch reviews</span>
           </div>
 
           <h1 class="hero-title">
@@ -133,18 +115,12 @@
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn-primary" id="hero-open-fizz-btn">
-              <span>Beyond the Fizz (Coca-Cola)</span>
-              <span class="arrow">→</span>
-            </button>
-            <button type="button" class="btn-secondary" id="hero-open-soulflower-btn">
-              <span>Soulflower Case Study</span>
-            </button>
-            <button type="button" class="btn-secondary" id="hero-open-comparison-btn">
-              <span>Nat Habit vs Just Herbs</span>
-            </button>
-            <a href="#works" class="btn-ghost">
-              <span>All Works ↓</span>
+            <a href="#works" class="btn-primary">
+              <span>Explore Portfolio</span>
+              <span class="arrow">↓</span>
+            </a>
+            <a href="#compare" class="btn-secondary">
+              <span>Scorecard Lab</span>
             </a>
           </div>
 
@@ -164,7 +140,7 @@
             </div>
             <div class="telemetry-cell">
               <span class="telemetry-value" id="stat-mode-tag">Live</span>
-              <span class="telemetry-label">CMS Ready</span>
+              <span class="telemetry-label">Published</span>
             </div>
           </div>
         </div>
@@ -214,7 +190,7 @@
             <h2 class="section-title">Strategic Works &amp; <em>Brand Critiques</em></h2>
           </div>
           <p class="section-note">
-            Curated marketing &amp; brand audits. Publish additional case studies, brand comparisons, or product critiques anytime via <strong>+ Add Work</strong>.
+            Curated marketing and brand audits. Open any study here for the full case — brand analyses, comparisons, and launch reviews live in this archive.
           </p>
         </div>
 
@@ -249,7 +225,7 @@
         </div>
 
         <div id="works-empty-state" class="empty-state hidden">
-          <p>No works match your current filter. Try clearing the search or draft a new study!</p>
+          <p>No works match your current filter. Try clearing the search or selecting All Works.</p>
           <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
         </div>
       </div>
@@ -430,24 +406,6 @@
       </div>
     </section>
 
-    <!-- ==================== COMPACT PORTFOLIO MAINTENANCE BAR ==================== -->
-    <section id="studio-bar" class="section-block studio-bar-section">
-      <div class="container">
-        <div class="studio-bar-card liquid-glass pour-item">
-          <div>
-            <span class="mono-tag">PORTFOLIO STUDIO CMS</span>
-            <p style="margin:0.25rem 0 0; font-size:0.9rem; color:var(--ink-secondary);">
-              Add new brand analyses, comparisons, or product critiques and export an updated data file anytime.
-            </p>
-          </div>
-          <div class="studio-maintenance-actions">
-            <button type="button" class="btn-accent-sm" id="footer-add-work-btn">+ Add Case Study</button>
-            <button type="button" class="btn-glass-sm" id="export-data-btn">Export Data (.js)</button>
-            <button type="button" class="btn-ghost-sm" id="edit-profile-btn">Customize Bio &amp; Links</button>
-          </div>
-        </div>
-      </div>
-    </section>
     </div><!-- /#view-overview -->
 
     <!-- ==================== DEDICATED BRAND COMPARISON TAB (BEYOND THE HERBAL LABEL) ==================== -->
@@ -499,7 +457,7 @@
           </div>
           <div class="comp-subtabs" id="sf-section-tabs" role="tablist" aria-label="Soulflower Sections">
             <button type="button" class="filter-pill active" data-sf-filter="all" role="tab">Full Case Study</button>
-            <button type="button" class="filter-pill" data-sf-filter="evolution" role="tab">01 · Evolution &amp; UX</button>
+            <button type="button" class="filter-pill" data-sf-filter="evolution" role="tab">01 · Evolution &amp; Experience</button>
             <button type="button" class="filter-pill" data-sf-filter="portfolio" role="tab">02 · Innovation &amp; Soaps</button>
             <button type="button" class="filter-pill" data-sf-filter="science" role="tab">03 · Science &amp; Pricing</button>
             <button type="button" class="filter-pill" data-sf-filter="distribution" role="tab">04 · Reach &amp; Strategy</button>
@@ -538,7 +496,7 @@
           <div class="comp-subtabs" id="fizz-section-tabs" role="tablist" aria-label="Beyond the Fizz Sections">
             <button type="button" class="filter-pill active" data-fizz-filter="all" role="tab">Full Case Study</button>
             <button type="button" class="filter-pill" data-fizz-filter="goldspot" role="tab">01 · Gold Spot</button>
-            <button type="button" class="filter-pill" data-fizz-filter="zerozero" role="tab">02 · Zero Zero &amp; DOOH</button>
+            <button type="button" class="filter-pill" data-fizz-filter="zerozero" role="tab">02 · Zero Zero &amp; Outdoor</button>
             <button type="button" class="filter-pill" data-fizz-filter="cannibalisation" role="tab">03 · Cannibalisation</button>
             <button type="button" class="filter-pill" data-fizz-filter="future" role="tab">04 · Scenarios &amp; Refs</button>
           </div>
@@ -565,13 +523,48 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img class="footer-emblem" src="assets/brand-emblem.jpg" width="44" height="44" alt="" />
-        <span id="footer-credit">Institute of Management, Nirma University · Marketing × Digital Transformation &amp; Analytics</span>
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-intro">
+        <div class="footer-brand">
+          <img class="footer-emblem" src="assets/brand-emblem.jpg" width="56" height="56" alt="Brandmastery emblem" />
+          <div>
+            <strong class="footer-name">Shrey Panwala</strong>
+            <p class="footer-tagline">Engineer by training. Marketer by choice.</p>
+          </div>
+        </div>
+        <p class="footer-blurb">
+          A marketing and digital-transformation portfolio from the Institute of Management, Nirma University (IMNU):
+          brand audits, competitive comparisons, and launch reviews that can be opened, read, and shared — not edited in the browser.
+        </p>
       </div>
-      <span class="mono-mini">Built for ongoing brand teardowns, analogies &amp; product forecasts</span>
+
+      <nav class="footer-col" aria-label="Site sections">
+        <span class="footer-col-title">Sections</span>
+        <a href="#about">About</a>
+        <a href="#hero">Thesis</a>
+        <a href="#works">Works archive</a>
+        <a href="#compare">Scorecard</a>
+        <a href="#signature-identity">Signature identity</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Published studies">
+        <span class="footer-col-title">Published studies</span>
+        <button type="button" class="footer-text-btn" id="footer-open-soulflower-btn">Soulflower brand analysis</button>
+        <button type="button" class="footer-text-btn" id="footer-open-comparison-btn">Nat Habit vs Just Herbs</button>
+        <button type="button" class="footer-text-btn" id="footer-open-fizz-btn">Coca-Cola: Beyond the Fizz</button>
+      </nav>
+
+      <div class="footer-col">
+        <span class="footer-col-title">Connect</span>
+        <a href="https://github.com/Shrey-Panwala" target="_blank" rel="noopener noreferrer">GitHub · Shrey-Panwala</a>
+        <a href="https://github.com/Shrey-Panwala/Marketing_Portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        <a href="https://shrey-panwala.github.io/Marketing_Portfolio/" target="_blank" rel="noopener noreferrer">Live portfolio</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Shrey Panwala. Content is authored in code and is not visitor-editable.</span>
+      <span>Institute of Management, Nirma University · Marketing × Digital Transformation &amp; Analytics</span>
     </div>
   </footer>
 
@@ -663,7 +656,6 @@
       <div class="modal-topbar">
         <div class="modal-badges" id="dossier-modal-badges"></div>
         <div class="modal-top-actions">
-          <button type="button" class="btn-ghost-sm hidden" id="dossier-delete-btn">Delete Entry</button>
           <button type="button" class="icon-close-btn" id="close-dossier-btn" aria-label="Close Dossier">✕</button>
         </div>
       </div>
@@ -674,140 +666,7 @@
     </div>
   </div>
 
-  <!-- ==================== DYNAMIC PORTFOLIO COMPOSER MODAL ==================== -->
-  <div id="composer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="composer-modal-title">
-    <div class="modal-sheet composer-sheet">
-      <div class="modal-topbar">
-        <div>
-          <span class="mono-tag">PORTFOLIO STUDIO CMS</span>
-          <h3 id="composer-modal-title">Publish New Marketing Work</h3>
-        </div>
-        <button type="button" class="icon-close-btn" id="close-composer-btn" aria-label="Close Composer">✕</button>
-      </div>
-
-      <form id="composer-form" class="composer-form">
-        <div class="form-row-2">
-          <label class="field-group">
-            <span>Work Format</span>
-            <select name="category" required>
-              <option value="Brand Analysis">Brand Analysis</option>
-              <option value="Brand Comparison">Brand Comparison</option>
-              <option value="Alternative Decisions">Alternative Decisions</option>
-              <option value="Creative Analogies">Creative Analogies</option>
-              <option value="Product & Future Impact">Product &amp; Future Impact</option>
-              <option value="Concept Deep-Dive">Concept Deep-Dive</option>
-            </select>
-          </label>
-          <label class="field-group">
-            <span>Brand(s) Analyzed</span>
-            <input type="text" name="brands" placeholder="e.g., Paper Boat vs. Raw Pressery" required />
-          </label>
-        </div>
-
-        <label class="field-group">
-          <span>Headline / Thesis Title</span>
-          <input type="text" name="title" placeholder="e.g., Why Nostalgia Positioning Beats Functional Nutrition in Tier-1 Impulse Beverage" required />
-        </label>
-
-        <div class="form-row-2">
-          <label class="field-group">
-            <span>Marketing Concept / Framework</span>
-            <input type="text" name="concept" placeholder="e.g., Category Entry Points &amp; Distinctive Assets" required />
-          </label>
-          <label class="field-group">
-            <span>Impact / Conviction Score (1–100)</span>
-            <input type="number" name="impactScore" min="1" max="100" value="88" required />
-          </label>
-        </div>
-
-        <label class="field-group">
-          <span>Executive Summary &amp; Analytical Breakdown</span>
-          <textarea name="summary" rows="3" placeholder="Summarize the core insight, brand context, and marketing mechanics..." required></textarea>
-        </label>
-
-        <label class="field-group">
-          <span>Alternative Decision / Creative Suggestion ("What I Would Do")</span>
-          <textarea name="alternativeMove" rows="2" placeholder="What strategic decision, pricing shift, or creative analogy would you propose?" required></textarea>
-        </label>
-
-        <div class="form-row-2">
-          <label class="field-group">
-            <span>Digital Transformation &amp; Analytics Lens</span>
-            <input type="text" name="analyticsLens" placeholder="e.g., Cohort LTV/CAC modeling, First-party CRM loop" required />
-          </label>
-          <label class="field-group">
-            <span>Near-Future Effect / Horizon Prediction</span>
-            <input type="text" name="futureImpact" placeholder="e.g., 12-month margin expansion via D2C subscription" required />
-          </label>
-        </div>
-
-        <label class="field-group">
-          <span>Tags (comma-separated)</span>
-          <input type="text" name="tags" placeholder="FMCG, Positioning, Retention, India D2C" />
-        </label>
-
-        <div class="composer-footer">
-          <div class="composer-util-btns">
-            <button type="button" class="btn-ghost-sm" id="composer-export-btn">Export All as .js</button>
-            <button type="button" class="btn-ghost-sm" id="composer-reset-btn">Reset to Starter Samples</button>
-          </div>
-          <button type="submit" class="btn-primary">Publish to Portfolio →</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== PROFILE EDITOR MODAL ==================== -->
-  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
-    <div class="modal-sheet composer-sheet">
-      <div class="modal-topbar">
-        <div>
-          <span class="mono-tag">PROFILE CONFIGURATION</span>
-          <h3 id="profile-modal-title">Customize Your Portfolio Identity</h3>
-        </div>
-        <button type="button" class="icon-close-btn" id="close-profile-btn" aria-label="Close Profile Editor">✕</button>
-      </div>
-
-      <form id="profile-form" class="composer-form">
-        <div class="form-row-2">
-          <label class="field-group">
-            <span>Your Name / Brand Title</span>
-            <input type="text" name="ownerName" required />
-          </label>
-          <label class="field-group">
-            <span>Academic Line</span>
-            <input type="text" name="degreeBadge" required />
-          </label>
-        </div>
-        <label class="field-group">
-          <span>Hero Subtitle</span>
-          <textarea name="heroSubtitle" rows="2" required></textarea>
-        </label>
-        <label class="field-group">
-          <span>About Bio</span>
-          <textarea name="bio" rows="3" required></textarea>
-        </label>
-        <div class="form-row-2">
-          <label class="field-group">
-            <span>GitHub URL</span>
-            <input type="url" name="github" placeholder="https://github.com/Shrey-Panwala" />
-          </label>
-          <label class="field-group">
-            <span>LinkedIn URL</span>
-            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourhandle" />
-          </label>
-        </div>
-        <label class="field-group">
-          <span>Email</span>
-          <input type="email" name="email" placeholder="you@example.com" />
-        </label>
-        <div class="composer-footer">
-          <span></span>
-          <button type="submit" class="btn-primary">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <!-- Public visitors cannot add, edit, or delete portfolio content. Authoring happens in js/portfolio-data.js only. -->
 
   <!-- Toast Feedback -->
   <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>

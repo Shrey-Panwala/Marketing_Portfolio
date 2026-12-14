@@ -1,17 +1,17 @@
 /* ==========================================================================
    PORTFOLIO DATA STORE — CLEAN, CLUTTER-FREE (ZERO SAMPLE TEMPLATES)
    Contains only verified user work: "Beyond the Herbal Label: Nat Habit vs. Just Herbs"
-   Add new works anytime via the "+ Add Work" composer or by editing this file.
+   Add new works by editing this file. The public site does not allow visitor edits.
    ========================================================================== */
 
 window.PortfolioData = {
   defaultProfile: {
     ownerName: "Shrey Panwala",
-    degreeBadge: "Integrated B.Tech CSE + MBA · 1st Year, IMNU | Major: Marketing · Minor: Digital Transformation & Analytics",
+    degreeBadge: "First-year student at the Institute of Management, Nirma University (IMNU)",
     heroSubtitle:
-      "Bridging software engineering, ML/NLP, and digital analytics with consumer psychology and evidence-led brand strategy.",
+      "Bridging software engineering, machine learning (ML), natural language processing (NLP), and digital analytics with consumer psychology and evidence-led brand strategy.",
     bio:
-      "Pursuing the Integrated B.Tech CSE + MBA program at Nirma University (currently First Year at the Institute of Management, Nirma University) with a Major in Marketing and a Minor in Digital Transformation & Analytics. Backed by hands-on experience in Machine Learning, Deep Learning, Natural Language Processing, and Software Development.",
+      "I study an integrated Bachelor of Technology (B.Tech) in Computer Science and Engineering (CSE) with a Master of Business Administration (MBA) at Nirma University.",
     email: "",
     linkedin: "",
     github: "https://github.com/Shrey-Panwala"
@@ -21,43 +21,41 @@ window.PortfolioData = {
     kicker: "ABOUT ME · CODE × CONSUMER STRATEGY",
     headline: "Engineer by Training. Marketer by Choice.",
     roleBadges: [
-      "Integrated B.Tech CSE + MBA · Nirma University",
-      "1st Year · Institute of Management (IMNU)",
-      "Major: Marketing",
-      "Minor: Digital Transformation & Analytics"
+      "Institute of Management, Nirma University (IMNU)",
+      "Integrated B.Tech (CSE) + MBA"
     ],
     tabs: [
       {
         id: "overview",
-        label: "01 · Dual-Degree Identity",
+        label: "01 · Approach",
         title: "Where Computer Science Meets Brand Strategy",
         lead:
-          "As an Integrated B.Tech CSE + MBA student at Nirma University—now in my First Year at the Institute of Management, Nirma University (IMNU)—I approach marketing from both sides of the modern digital economy: how products are built with code and AI, and why consumers trust, choose, and stay loyal to brands.",
+          "I study an integrated Bachelor of Technology (B.Tech) in Computer Science and Engineering (CSE) with a Master of Business Administration (MBA) at Nirma University. I am in my first year at IMNU, with a Marketing major and a minor in Digital Transformation & Analytics. I look at brands from both sides of the digital economy: how products are built with code and artificial intelligence (AI), and why people trust, choose, and stay with them.",
         highlights: [
           {
-            label: "Academic Track",
-            value: "Integrated B.Tech (CSE) + MBA · Nirma University (Year 1 MBA, IMNU)"
+            label: "What I bring",
+            value: "I translate technical data, ML models, and product mechanics into clear consumer positioning."
           },
           {
-            label: "Specialization",
-            value: "Marketing Major · Minor in Digital Transformation & Analytics"
+            label: "How I work",
+            value: "Primary evidence — live pages, pack labels, and regulation — not slogan-level brand stories."
           },
           {
-            label: "Core Advantage",
-            value: "Translating technical data, ML models & product mechanics into clear consumer positioning"
+            label: "Published research",
+            value: "Co-author of FedQ-Fraud, a federated-learning paper on financial fraud detection."
           }
         ]
       },
       {
         id: "engineering",
-        label: "02 · AI, ML & GitHub",
-        title: "Technical Foundation in ML, Deep Learning, NLP & Software",
+        label: "02 · Technical Work",
+        title: "Machine Learning, Deep Learning, and Software",
         lead:
-          "Before pivoting into my MBA Marketing Major, my B.Tech CSE track built hands-on depth across Machine Learning, Deep Learning, Natural Language Processing (NLP), and full-lifecycle Software Development.",
+          "My CSE coursework built hands-on depth across machine learning (ML), deep learning, natural language processing (NLP), and full-lifecycle software development — the same rigor I now bring to brand evidence.",
         skills: [
           "Machine Learning",
           "Deep Learning",
-          "Natural Language Processing (NLP)",
+          "Natural Language Processing",
           "Software Development",
           "Federated Learning & Analytics"
         ],
@@ -81,18 +79,18 @@ window.PortfolioData = {
       },
       {
         id: "marketing",
-        label: "03 · Marketing × Analytics Edge",
-        title: "How Engineering Rigor Elevates My Brand Audits",
+        label: "03 · Marketing Work",
+        title: "How Engineering Rigor Elevates Brand Audits",
         lead:
-          "Modern marketing isn't just creative slogans—it is evidence triangulation, SKU-level analytics, regulatory literacy, and digital funnel execution. Every portfolio study combines creative brand thinking with analytical proof.",
+          "Modern marketing is evidence triangulation, stock-keeping unit (SKU) analytics, regulatory literacy, and digital funnel execution. Every study here pairs creative brand thinking with analytical proof.",
         pillars: [
           {
             title: "Evidence-First Brand Audits",
-            desc: "Cross-checking official D2C product pages against physical labels, INCI databases, and CCPA/CDSCO rules."
+            desc: "Cross-checking official direct-to-consumer (D2C) product pages against physical labels, International Nomenclature of Cosmetic Ingredients (INCI) databases, and Central Consumer Protection Authority (CCPA) / Central Drugs Standard Control Organisation (CDSCO) rules."
           },
           {
             title: "Digital Transformation Lens",
-            desc: "Evaluating quick-commerce SKU footprints, marketplace discovery UX, quizzes, and omnichannel scaling."
+            desc: "Evaluating quick-commerce SKU footprints, marketplace discovery and user experience (UX), quizzes, and omnichannel scaling."
           },
           {
             title: "Creative Brand Storytelling",
@@ -104,7 +102,7 @@ window.PortfolioData = {
     capabilityMeters: [
       { label: "Brand Strategy & Positioning", pct: 92 },
       { label: "Digital Transformation & Analytics", pct: 94 },
-      { label: "ML / Deep Learning / NLP", pct: 90 },
+      { label: "ML · Deep Learning · NLP", pct: 90 },
       { label: "Software & Web Engineering", pct: 88 }
     ]
   },
@@ -119,17 +117,18 @@ window.PortfolioData = {
       brands: "Soulflower",
       title: "Soulflower: From Aromatherapy to Modern Beauty Science",
       concept: "Brand Evolution, Product Innovation & Formulation Transparency",
+      spotlightScope: "45 Hair Oils · 6 Quick-Commerce Channels · 3 Label Audits",
       impactScore: 96,
       date: "2026-12-11",
       summary:
-        "A comprehensive brand evolution case study tracing how Soulflower (founded 2001 by Natasha Tuli & Amit Sarda) expanded from essential oils and handmade soaps into clinically studied haircare, K-beauty-inspired actives (PDRN & exosomes), tiered pricing, quick commerce, and Amazon Global Selling.",
+        "A brand-evolution study tracing how Soulflower (founded 2001 by Natasha Tuli and Amit Sarda) expanded from essential oils and handmade soaps into clinically studied haircare, K-beauty-inspired actives such as polydeoxyribonucleotide (PDRN) and exosomes, tiered pricing, quick commerce, and Amazon Global Selling.",
       alternativeMove:
         "Resolve the claim-clarity gap between 'India's first preservative-free brand' messaging and photographed labels showing Euxyl K712 (0.8%) and phenoxyethanol, while balancing frequent 30–40% promotional discounting against mid-premium equity.",
       analyticsLens:
-        "Audited 45 hair-oil SKUs, 40 aromatherapy SKUs, 6-platform quick-commerce listings (133 on Zepto, 120 Instamart, 105 BigBasket, 83 Blinkit), Cureus 120-day open-label study methodology, and tiered MRP-vs-offer pricing architecture.",
+        "Audited 45 hair-oil stock-keeping units (SKUs), 40 aromatherapy SKUs, six-platform quick-commerce listings (133 on Zepto, 120 Instamart, 105 BigBasket, 83 Blinkit), a Cureus 120-day open-label study, and tiered maximum retail price (MRP) versus offer pricing.",
       futureImpact:
         "By anchoring modern cosmetic actives (Redensyl, PDRN, exosomes, 20% urea) onto authentic botanical and Farm-to-Face heritage, Soulflower is evolving from a niche oil specialist into a multi-occasion beauty and home-wellness ecosystem.",
-      tags: ["Soulflower", "Brand Evolution", "Clean Science", "Product Innovation", "Amazon Global Selling"]
+      tags: ["Formulation Transparency", "Brand Evolution", "Clean Science", "Product Innovation", "Amazon Global Selling"]
     },
     {
       id: "work-beyond-herbal-label",
@@ -143,11 +142,11 @@ window.PortfolioData = {
       impactScore: 95,
       date: "2026-12-09",
       summary:
-        "A primary evidence audit comparing Nat Habit's Brightening Ubtan Tikta Face Wash (100g) and Just Herbs' Vitamin C Brightening Face Wash (100ml) across online ingredient disclosure, manufacturing process visibility, and formulation-claim consistency under India's Cosmetics Rules 2020 & CCPA 2024 Greenwashing Guidelines.",
+        "A primary evidence audit comparing Nat Habit's Brightening Ubtan Tikta Face Wash (100g) and Just Herbs' Vitamin C Brightening Face Wash (100ml) across online ingredient disclosure, manufacturing visibility, and claim consistency under India's Cosmetics Rules 2020 and the Central Consumer Protection Authority (CCPA) 2024 Greenwashing Guidelines.",
       alternativeMove:
-        "Just Herbs should publish complete, searchable ingredient lists on its official product pages and clarify batch/version discrepancies (SLES label vs. sulphate-free claim). Nat Habit should substantiate absolute '100% natural' and 'harm-free' binaries and disclose preservative blend specifics.",
+        "Just Herbs should publish complete, searchable ingredient lists on its official product pages and clarify batch discrepancies (sodium laureth sulfate (SLES) on the label versus a sulphate-free claim). Nat Habit should substantiate absolute '100% natural' and 'harm-free' binaries and disclose preservative blend specifics.",
       analyticsLens:
-        "Triangulated live product pages (Dec 9, 2026), Amazon verified-purchase back-label evidence (Oct 11 & June 3, 2026), and independent INCI databases (INKEEdecoder Dec 13, 2025 & CureSkin) alongside FY25 financial scale (Nat Habit ₹106 Cr vs. Just Herbs ~₹98 Cr).",
+        "Triangulated live product pages (9 December 2026), Amazon verified-purchase back-label evidence, and independent International Nomenclature of Cosmetic Ingredients (INCI) databases (INKEEdecoder and CureSkin) alongside financial year 2025 scale (Nat Habit ₹106 crore vs. Just Herbs about ₹98 crore).",
       futureImpact:
         "As CCPA 2024 Greenwashing enforcement tightens and Indian consumers grow ingredient-literate, competitive advantage shifts from hero botanical storytelling to verifiable, SKU-level formulation transparency.",
       tags: ["Nat Habit", "Just Herbs", "Transparency Audit", "CCPA 2024", "Cosmetics Rules 2020"]
@@ -164,11 +163,11 @@ window.PortfolioData = {
       impactScore: 97,
       date: "2026-12-12",
       summary:
-        "Evaluates Coca-Cola India's dual November–December 2026 launch playbook: reviving Parle's iconic Gold Spot after 26 years in a 330ml low-sugar can (~2g vs Fanta's 13.7g/100ml) alongside introducing caffeine-free, sugar-free Coca-Cola Zero Zero (₹100 MRP / ₹85 intro) via quick commerce and mystery DOOH.",
+        "Evaluates Coca-Cola India's dual November–December 2026 launch playbook: reviving Parle's iconic Gold Spot after 26 years in a 330ml low-sugar can (about 2g versus Fanta's 13.7g per 100ml) alongside caffeine-free, sugar-free Coca-Cola Zero Zero (₹100 maximum retail price / ₹85 introductory) via quick commerce and mystery digital out-of-home (DOOH) advertising.",
       alternativeMove:
         "Monitor Fanta-to-Gold Spot switching rigorously instead of assuming zero cannibalisation; prove repeat purchase velocity at ₹60 (Gold Spot) and ₹100 (Zero Zero) beyond initial urban quick-commerce trial buzz.",
       analyticsLens:
-        "Tracks sugar-reduction gap (~85% lower than Fanta), Fanta's >50% orange CSD share (May 2025), quick-commerce-first launch telemetry (Zepto, Blinkit, Instamart, Flipkart Minutes, Amazon Now), and repeat-rate vs. curiosity trial metrics.",
+        "Tracks sugar-reduction gap (~85% lower than Fanta), Fanta's >50% orange Carbonated Soft Drink (CSD) share (May 2025), quick-commerce-first launch telemetry (Zepto, Blinkit, Instamart, Flipkart Minutes, Amazon Now), and repeat-rate vs. curiosity trial metrics.",
       futureImpact:
         "Gold Spot and Fanta will likely coexist with partial cannibalisation among sugar-conscious adults, while Zero Zero tests whether Indian consumers pay a premium for evening caffeine-free cola occasions.",
       tags: ["Coca-Cola India", "Gold Spot", "Zero Zero", "Cannibalisation", "Quick Commerce"]
@@ -472,7 +471,7 @@ window.PortfolioData = {
           points: [
             "Co-founded by Swagatika Das & Gaurav Agarwal; backed by Fireside Ventures, Peak XV/Surge, Bertelsmann & Trident Growth Partners (₹142 Cr Series C at ~₹800 Cr valuation).",
             "Pivoted from 'Fresh Ayurveda' (short shelf-life kitchen pastes) to Nat Habit 2.0 ('Breathe Life') to scale beyond niche hair masks into daily skincare, baby care (Maakhni), and 20,000 → 200,000 offline outlets.",
-            "FY25 operating revenue ₹106 Cr (+47% YoY, ₹29 Cr loss); 2026 annualized gross ARR run-rate ~₹330 Cr."
+            "Financial year 2025 operating revenue ₹106 crore (+47% Year-over-Year (YoY), ₹29 crore loss); 2026 annualized gross Annual Recurring Revenue (ARR) run-rate ~₹330 crore."
           ]
         },
         {
@@ -480,7 +479,7 @@ window.PortfolioData = {
           points: [
             "Founded as Apcos Naturals by Arush Chopra, Megha Sabhlok & Dr. Neena Chopra on crowdsourced clean beauty & full ingredient disclosure.",
             "Marico acquired 60% in July 2021 and completed 100% buyout in Sept 2024 (founders exited operations).",
-            "Scaled ~5x post-investment to ~₹98 Cr FY25 (~₹100+ Cr ARR), yet trailed sister Marico brands Plix (₹864 Cr FY26) and Beardo (~₹300 Cr FY26)—placed on an 18-month EBITDA break-even optimization sprint."
+            "Scaled ~5x post-investment to ~₹98 crore in FY25 (~₹100+ crore ARR), yet trailed sister Marico brands Plix (₹864 crore FY26) and Beardo (~₹300 crore FY26)—placed on an 18-month Earnings Before Interest, Taxes, Depreciation, and Amortization (EBITDA) break-even optimization sprint."
           ]
         }
       ],
@@ -638,7 +637,7 @@ window.PortfolioData = {
           product: "Three-Step Rosemary Hair Sandwich Routine",
           price: "₹1,400 MRP · ₹910 Offer",
           highlights: [
-            "Bundles shampoo, conditioner & hair mask—promoting visible results from month one while driving cross-selling, AOV & replenishment.",
+            "Bundles shampoo, conditioner & hair mask—promoting visible results from month one while driving cross-selling, Average Order Value (AOV) & replenishment.",
             "Paired with recent active-botanical launches: Vegan PDRN Gel Cleanser, Rosemary Smooth Hair Serum (rice water + Aquaxyl), Kumkumadi + Kojic Face Wash & Rosemary Mask (niacinamide + squalane)."
           ],
           caveat:
@@ -681,7 +680,7 @@ window.PortfolioData = {
             "Euxyl K712 (preservative blend): 0.8%"
           ],
           xrayAudit:
-            "FLASHLIGHT AUDIT: Percentage disclosure is impressive, yet the presence of Euxyl K712 (0.8%) creates a claim-clarity conflict with Soulflower's ESG claim of 'India's first preservative-free brand'."
+            "FLASHLIGHT AUDIT: Percentage disclosure is impressive, yet the presence of Euxyl K712 (0.8%) creates a claim-clarity conflict with Soulflower's Environmental, Social, and Governance (ESG) claim of 'India's first preservative-free brand'."
         },
         {
           id: "sf-oil",
@@ -710,7 +709,7 @@ window.PortfolioData = {
             "Plus functional conditioning & preservative components"
           ],
           xrayAudit:
-            "FLASHLIGHT AUDIT: Cureus study was open-label, single-arm, company-funded, with founder Natasha Tuli disclosing employment/financial ties—not an independent RCT, nor proof across the entire catalog."
+            "FLASHLIGHT AUDIT: Cureus study was open-label, single-arm, company-funded, with founder Natasha Tuli disclosing employment/financial ties—not an independent Randomized Controlled Trial (RCT), nor proof across the entire catalog."
         }
       ],
       pricingTiers: [
@@ -748,7 +747,7 @@ window.PortfolioData = {
         "Third-party quick-commerce catalogue snapshot (Dec 9, 2026) — estimates, not official Soulflower figures. Note: Blinkit operates within Eternal (formerly Zomato Ltd). Contrast with 2013 historical exhibitions/Shoppers Stop retail before 2020 pandemic D2C acceleration.",
       globalSelling: [
         "Joined Amazon Global Selling in 2016 — expanding into US, UK, UAE, Singapore & Japan without building local physical retail networks.",
-        "Launched in Amazon UAE (2019), reached #1 in Essential Oils (2021), and reported 1,300% YoY Prime Day / White Friday growth (company-reported in Amazon 2022 Exports Digest)."
+        "Launched in Amazon UAE (2019), reached #1 in Essential Oils (2021), and reported 1,300% Year-over-Year (YoY) Prime Day / White Friday growth (company-reported in Amazon 2022 Exports Digest)."
       ],
       brandPillars: [
         { num: "01", title: "Botanical Heritage", desc: "Essential oils, carrier oils, herbs & Farm-to-Face origin." },
@@ -877,7 +876,7 @@ window.PortfolioData = {
         },
         {
           brand: "Zero Zero Rollout",
-          channels: "Initial Zepto launch (Nov 27, 2026) in Bengaluru, Mumbai, Hyderabad & Delhi NCR",
+          channels: "Initial Zepto launch (Nov 27, 2026) in Bengaluru, Mumbai, Hyderabad & Delhi National Capital Region (NCR)",
           note: "Controlled metro launch enabling rapid rating, pricing & repeat-order telemetry before mass retail."
         }
       ],
